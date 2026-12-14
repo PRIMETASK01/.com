@@ -246,6 +246,53 @@ body {
 }
 .notice-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
+/* ===== SEARCH BAR (RESELLING) ===== */
+.search-bar-wrap {
+  margin: 0 16px 12px;
+  position: relative;
+}
+.search-bar-wrap i.sb-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary);
+  font-size: 14px;
+}
+.search-bar-input {
+  width: 100%;
+  padding: 11px 38px 11px 38px;
+  border: 1.5px solid var(--primary-border);
+  border-radius: 14px;
+  background: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s;
+}
+.search-bar-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.search-clear-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 11px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
 /* ===== GRID MENU ===== */
 .section-title { padding: 0 16px 10px; font-size: 12.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; }
 .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 16px 20px; }
@@ -627,7 +674,6 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
   margin-bottom: 10px; position: relative; overflow: hidden;
 }
 .resell-thumb img { width: 100%; height: 100%; object-fit: cover; }
-/* Coding Marketplace crisp full-image framing (no half crop!) */
 #codingMarketGrid .resell-thumb {
   background: #0f172a;
   height: 135px;
@@ -707,7 +753,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
   max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px;
 }
 
-/* ===== FULL-SCREEN LIVE DEMO MODAL (NO SCROLL LOCK / NO FREEZE) ===== */
+/* ===== FULL-SCREEN LIVE DEMO MODAL ===== */
 #codingLiveDemoModal {
   align-items: stretch;
   justify-content: stretch;
@@ -902,31 +948,61 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 .lb-rank-3 { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; }
 .lb-rank-other { background: #f1f5f9; color: var(--text-muted); }
 
-/* ===== OIL MINING VISUAL ENGINE ===== */
-.mining-scene-card { background: #ffffff; border-radius: 18px; border: 1.5px solid var(--primary-border); overflow: hidden; margin-bottom: 14px; box-shadow: 0 8px 26px rgba(37, 99, 235, 0.12); }
-.mining-timer-header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
-.mining-40d-timer { font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 700; background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc; padding: 3px 10px; border-radius: 10px; letter-spacing: 0.6px; }
-.oil-rig-viewport { position: relative; width: 100%; height: 215px; background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 52%, #5c3a21 52%, #3b2314 70%, #090d16 70%, #020617 100%); overflow: hidden; }
-.forest-layer { position: absolute; top: 62px; left: 0; right: 0; height: 52px; pointer-events: none; z-index: 2; }
-.oil-pool-layer { position: absolute; bottom: 0; left: 0; right: 0; height: 64px; background: radial-gradient(circle at 50% 0%, #1e293b 0%, #020617 75%); border-top: 3px solid #334155; overflow: hidden; z-index: 1; }
-.oil-wave { position: absolute; top: -8px; left: -50%; width: 200%; height: 18px; background: repeating-radial-gradient(circle at 15px 10px, rgba(56, 189, 248, 0.12) 0, rgba(15, 23, 42, 0.9) 14px); animation: oilFlowWave 4s linear infinite; }
+/* ===== ULTRA-REALISTIC OIL PUMPJACK MINING VISUAL ENGINE ===== */
+.mining-scene-card { background: #ffffff; border-radius: 16px; border: 1.5px solid var(--primary-border); overflow: hidden; margin-bottom: 12px; box-shadow: 0 8px 26px rgba(37, 99, 235, 0.14); }
+.mining-timer-header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
+.mining-40d-timer { font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 700; background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc; padding: 3px 9px; border-radius: 10px; letter-spacing: 0.6px; }
+.oil-rig-viewport {
+  position: relative; width: 100%; height: 235px;
+  background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 38%, #fde68a 53%, #5c3a21 53.5%, #3b2314 71%, #090d16 71.5%, #020617 100%);
+  overflow: hidden;
+}
+.sun-glow {
+  position: absolute; top: 14px; right: 26px; width: 34px; height: 34px; border-radius: 50%;
+  background: radial-gradient(circle, #fffbeb 0%, #fde047 65%, rgba(253,224,71,0) 100%);
+  box-shadow: 0 0 26px #fde047;
+}
+.cloud-drift {
+  position: absolute; top: 18px; left: 18px; width: 58px; height: 18px;
+  background: rgba(255,255,255,0.75); border-radius: 20px;
+  animation: cloudFloat 18s linear infinite;
+}
+.cloud-drift::before { content:''; position:absolute; top:-8px; left:10px; width:24px; height:24px; background:rgba(255,255,255,0.85); border-radius:50%; }
+.cloud-drift::after { content:''; position:absolute; top:-6px; right:10px; width:20px; height:20px; background:rgba(255,255,255,0.8); border-radius:50%; }
+@keyframes cloudFloat { 0%{transform:translateX(-20px)} 50%{transform:translateX(120px)} 100%{transform:translateX(-20px)} }
+
+.forest-layer { position: absolute; top: 75px; left: 0; right: 0; height: 54px; pointer-events: none; z-index: 2; }
+.oil-pool-layer { position: absolute; bottom: 0; left: 0; right: 0; height: 67px; background: radial-gradient(circle at 50% 0%, #1e293b 0%, #020617 78%); border-top: 3px solid #334155; overflow: hidden; z-index: 1; }
+.oil-wave { position: absolute; top: -8px; left: -50%; width: 200%; height: 18px; background: repeating-radial-gradient(circle at 15px 10px, rgba(56, 189, 248, 0.16) 0, rgba(15, 23, 42, 0.94) 14px); animation: oilFlowWave 3.5s linear infinite; }
 @keyframes oilFlowWave { 0% { transform: translateX(0); } 100% { transform: translateX(25%); } }
-.oil-pipe-main { position: absolute; left: 56px; top: 78px; bottom: 14px; width: 10px; background: linear-gradient(90deg, #475569, #94a3b8, #334155); border-radius: 4px; z-index: 3; }
-.oil-pipe-arm { position: absolute; left: 56px; top: 76px; width: 105px; height: 8px; background: linear-gradient(180deg, #64748b, #334155); border-radius: 4px; z-index: 3; }
-.oil-pipe-nozzle { position: absolute; left: 155px; top: 76px; width: 7px; height: 18px; background: #334155; z-index: 3; }
-.oil-droplet { position: absolute; left: 2px; width: 6px; height: 10px; background: #020617; border: 1px solid #38bdf8; border-radius: 50%; animation: pumpUp 1.4s linear infinite; }
-.oil-droplet:nth-child(2) { animation-delay: 0.45s; }
-.oil-droplet:nth-child(3) { animation-delay: 0.9s; }
-@keyframes pumpUp { 0% { bottom: 0; opacity: 0; } 20% { opacity: 1; } 85% { opacity: 1; } 100% { bottom: 112px; opacity: 0; } }
-.oil-pour-stream { position: absolute; left: 157px; top: 93px; width: 3px; height: 20px; background: linear-gradient(180deg, #0f172a, #020617); box-shadow: 0 0 6px rgba(56,189,248,0.6); animation: pourPulse 0.6s ease-in-out infinite alternate; z-index: 4; }
-@keyframes pourPulse { from { opacity: 0.7; transform: scaleX(0.9); } to { opacity: 1; transform: scaleX(1.25); } }
-.tanker-truck-wrap { position: absolute; left: 132px; top: 66px; width: 120px; height: 50px; z-index: 5; transition: transform 1.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 1.5s ease; }
+
+/* Realistic Pumpjack (Nodding Donkey) */
+.pumpjack-rig { position: absolute; left: 10px; top: 36px; width: 112px; height: 95px; z-index: 4; pointer-events: none; }
+.pump-beam-group { transform-origin: 54px 44px; animation: pumpNod 2.1s ease-in-out infinite; }
+@keyframes pumpNod { 0%, 100% { transform: rotate(-11deg); } 50% { transform: rotate(11deg); } }
+.pump-crank-wheel { transform-origin: 20px 72px; animation: crankSpin 2.1s linear infinite; }
+@keyframes crankSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.pump-rod-piston { animation: pistonMove 2.1s ease-in-out infinite; }
+@keyframes pistonMove { 0%, 100% { transform: translateY(-7px); } 50% { transform: translateY(7px); } }
+
+/* Sight Glass Pipe & Flowing Crude Oil */
+.oil-pipe-main { position: absolute; left: 82px; top: 96px; bottom: 12px; width: 12px; background: linear-gradient(90deg, #334155, #94a3b8, #1e293b); border: 1.5px solid #0f172a; border-radius: 4px; z-index: 3; overflow: hidden; }
+.oil-pipe-arm { position: absolute; left: 82px; top: 94px; width: 104px; height: 9px; background: linear-gradient(180deg, #64748b, #1e293b); border-radius: 4px; z-index: 3; border: 1px solid #0f172a; }
+.oil-pipe-nozzle { position: absolute; left: 179px; top: 94px; width: 8px; height: 18px; background: #1e293b; border-radius: 2px; z-index: 3; }
+.oil-droplet { position: absolute; left: 1.5px; width: 6px; height: 11px; background: #020617; border: 1px solid #38bdf8; border-radius: 50%; animation: pumpUp 1.2s linear infinite; }
+.oil-droplet:nth-child(2) { animation-delay: 0.4s; }
+.oil-droplet:nth-child(3) { animation-delay: 0.8s; }
+@keyframes pumpUp { 0% { bottom: 0; opacity: 0; } 20% { opacity: 1; } 85% { opacity: 1; } 100% { bottom: 115px; opacity: 0; } }
+.oil-pour-stream { position: absolute; left: 181px; top: 110px; width: 4px; height: 22px; background: linear-gradient(180deg, #020617, #1e293b); box-shadow: 0 0 8px rgba(56,189,248,0.75); animation: pourPulse 0.5s ease-in-out infinite alternate; z-index: 4; }
+@keyframes pourPulse { from { opacity: 0.75; transform: scaleX(0.9); } to { opacity: 1; transform: scaleX(1.3); } }
+
+.tanker-truck-wrap { position: absolute; left: 152px; top: 82px; width: 126px; height: 50px; z-index: 5; transition: transform 1.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 1.5s ease; }
 .tanker-truck-wrap.loading { animation: truckHum 0.35s infinite alternate ease-in-out; }
 .tanker-truck-wrap.departing { transform: translateX(340px); opacity: 0; }
-@keyframes truckHum { from { transform: translateY(0px); } to { transform: translateY(-0.8px); } }
-.truck-tank-gauge { position: absolute; left: 6px; top: 8px; width: 68px; height: 26px; background: #e2e8f0; border: 2px solid #1e3a8a; border-radius: 8px; overflow: hidden; }
+@keyframes truckHum { from { transform: translateY(0px); } to { transform: translateY(-0.9px); } }
+.truck-tank-gauge { position: absolute; left: 6px; top: 7px; width: 72px; height: 27px; background: #e2e8f0; border: 2px solid #1e3a8a; border-radius: 9px; overflow: hidden; }
 .truck-tank-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 0%; background: linear-gradient(180deg, #1e293b, #020617); transition: height 0.6s ease; }
-.truck-tank-pct { position: relative; z-index: 2; font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; color: #2563eb; text-shadow: 0 0 3px #fff, 0 0 5px #fff; line-height: 22px; text-align: center; }
+.truck-tank-pct { position: relative; z-index: 2; font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; color: #2563eb; text-shadow: 0 0 3px #fff, 0 0 5px #fff; line-height: 23px; text-align: center; }
 .mining-stats-footer { padding: 12px 14px; background: #f8fafc; }
 .mining-progress-bar-bg { width: 100%; height: 9px; background: #e2e8f0; border-radius: 10px; overflow: hidden; margin: 8px 0; }
 .mining-progress-bar-fill { height: 100%; background: linear-gradient(90deg, #1d4ed8, #38bdf8); border-radius: 10px; transition: width 0.6s ease; }
@@ -963,9 +1039,9 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 .empty-state { text-align:center; padding:40px 20px; color:var(--text-muted); }
 .empty-state i { font-size:40px; margin-bottom:12px; opacity:0.35; display:block; color: var(--primary); }
 
-/* ===== AI ASSISTANT CHAT STYLING ===== */
-.ai-container { display: flex; flex-direction: column; height: calc(100vh - 145px); margin: 0 16px; background: #fff; border-radius: 18px; box-shadow: var(--shadow-card); overflow: hidden; border: 1.5px solid var(--border); }
-.ai-chat-header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+/* ===== AI ASSISTANT CHAT & SUPPORT STYLING ===== */
+.ai-container { display: flex; flex-direction: column; height: calc(100vh - 150px); margin: 0 16px; background: #fff; border-radius: 18px; box-shadow: var(--shadow-card); overflow: hidden; border: 1.5px solid var(--border); }
+.ai-chat-header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .ai-badge-avatar { width: 38px; height: 38px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; }
 .chat-messages { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #f8fafc; }
 .chat-bubble { max-width: 82%; padding: 11px 15px; font-size: 13px; line-height: 1.5; border-radius: 16px; position: relative; word-break: break-word; }
@@ -975,6 +1051,18 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 .chat-quick-suggestions { display: flex; gap: 6px; padding: 8px 14px 10px; overflow-x: auto; background: #f8fafc; white-space: nowrap; }
 .suggestion-chip { font-size: 11.5px; background: #fff; border: 1px solid var(--primary-border); color: var(--primary-dark); padding: 5px 11px; border-radius: 20px; cursor: pointer; font-weight: 600; transition: all 0.2s; display: inline-flex; align-items: center; gap: 5px; }
 .suggestion-chip:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+.support-contact-card {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #f8fafc; border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
+}
+.support-contact-left { display: flex; align-items: center; gap: 12px; }
+.support-icon-box {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 19px; flex-shrink: 0;
+}
 
 /* ===== AUTH PAGE ===== */
 #authPage {
@@ -1165,7 +1253,6 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
       </div>
 
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
-        <!-- bKash Card -->
         <div id="card-bkash" style="background:#fff;border:1.5px solid #fbcfe8;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between">
           <div style="display:flex;align-items:center;gap:10px">
             <div class="brand-logo-box bkash-bg" style="width:38px;height:34px" data-brand="bkash"></div>
@@ -1177,7 +1264,6 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
           <button onclick="copyNum('actBkash','bKash Number')" class="btn btn-primary btn-sm-premium" style="background:#e2136e"><i class="fas fa-copy"></i> কপি</button>
         </div>
 
-        <!-- Nagad Card -->
         <div id="card-nagad" style="background:#fff;border:1.5px solid #fed7aa;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between">
           <div style="display:flex;align-items:center;gap:10px">
             <div class="brand-logo-box nagad-bg" style="width:38px;height:34px" data-brand="nagad"></div>
@@ -1189,7 +1275,6 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
           <button onclick="copyNum('actNagad','Nagad Number')" class="btn btn-primary btn-sm-premium" style="background:#f97316"><i class="fas fa-copy"></i> কপি</button>
         </div>
 
-        <!-- Binance Pay Card -->
         <div id="card-binance" style="background:#fff;border:1.5px solid #fde68a;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between">
           <div style="display:flex;align-items:center;gap:10px">
             <div class="brand-logo-box binance-bg" style="width:38px;height:34px" data-brand="binance"></div>
@@ -1388,6 +1473,60 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
   <div style="color:#cbd5e1;font-size:11.5px;padding-top:6px">তীর চিহ্নে ক্লিক করে অন্য ছবিগুলো পূর্ণ স্ক্রিনে দেখুন</div>
 </div>
 
+<!-- ==================== ADMIN SUPPORT MODAL (WHATSAPP / IMO / TELEGRAM) ==================== -->
+<div class="modal-overlay" id="adminSupportModal">
+  <div class="modal">
+    <div class="modal-title">
+      <span><i class="fas fa-headset" style="color:var(--primary)"></i> এডমিন সরাসরি সাপোর্ট</span>
+      <button class="modal-close" onclick="closeModal('adminSupportModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px;line-height:1.5">
+      যেকোনো সমস্যা বা সাহায্যের জন্য নিচের WhatsApp, Imo অথবা Telegram-এ সরাসরি যোগাযোগ করুন:
+    </p>
+
+    <div class="support-contact-card" style="border-color:#bbf7d0;background:#f0fdf4">
+      <div class="support-contact-left">
+        <div class="support-icon-box" style="background:#25d366"><i class="fab fa-whatsapp"></i></div>
+        <div>
+          <div style="font-size:10.5px;font-weight:700;color:#15803d;text-transform:uppercase">WhatsApp সাপোর্ট</div>
+          <div id="supWhatsappNum" style="font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:#0f172a">01739323742</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-outline btn-sm-premium" onclick="copyNum('supWhatsappNum','WhatsApp নম্বর')"><i class="fas fa-copy"></i> কপি</button>
+        <a href="https://wa.me/8801739323742" target="_blank" class="btn btn-success btn-sm-premium" style="text-decoration:none"><i class="fas fa-comment-dots"></i> চ্যাট</a>
+      </div>
+    </div>
+
+    <div class="support-contact-card" style="border-color:#bae6fd;background:#f0f9ff">
+      <div class="support-contact-left">
+        <div class="support-icon-box" style="background:#0284c7"><i class="fas fa-phone-alt"></i></div>
+        <div>
+          <div style="font-size:10.5px;font-weight:700;color:#0369a1;text-transform:uppercase">Imo (ইমো) সাপোর্ট</div>
+          <div id="supImoNum" style="font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:#0f172a">01335506175</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-primary btn-sm-premium" onclick="copyNum('supImoNum','Imo নম্বর')"><i class="fas fa-copy"></i> কপি</button>
+      </div>
+    </div>
+
+    <div class="support-contact-card" style="border-color:#bfdbfe;background:#eff6ff">
+      <div class="support-contact-left">
+        <div class="support-icon-box" style="background:#0088cc"><i class="fab fa-telegram-plane"></i></div>
+        <div>
+          <div style="font-size:10.5px;font-weight:700;color:#1e40af;text-transform:uppercase">Telegram সাপোর্ট</div>
+          <div id="supTelegramId" style="font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:#0f172a">@PRIMETASK9</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-outline btn-sm-premium" onclick="copyNum('supTelegramId','Telegram ID')"><i class="fas fa-copy"></i> কপি</button>
+        <a href="https://t.me/PRIMETASK9" target="_blank" class="btn btn-primary btn-sm-premium" style="text-decoration:none"><i class="fab fa-telegram-plane"></i> ওপেন</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== HOME PAGE ==================== -->
 <div class="page active" id="page-home">
   <div class="hero-card">
@@ -1497,6 +1636,13 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
   </div>
 
   <div id="rsCatalogTab">
+    <!-- রিসেলিং প্রোডাক্ট সার্চ বার -->
+    <div class="search-bar-wrap">
+      <i class="fas fa-search sb-icon"></i>
+      <input type="text" class="search-bar-input" id="resellSearchInput" placeholder="কাপড় বা প্রোডাক্টের নাম লিখে খুঁজুন..." oninput="onResellSearchInput()">
+      <button class="search-clear-btn" id="resellSearchClear" onclick="clearResellSearch()"><i class="fas fa-times"></i></button>
+    </div>
+
     <div class="resell-grid" id="resellCatalogGrid"></div>
   </div>
 
@@ -1565,7 +1711,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
       </button>
     </div>
 
-    <!-- Step 2: Delivery Charge Payment (bKash / Nagad ৳130 OR Binance $1) -->
+    <!-- Step 2: Delivery Charge Payment -->
     <div id="rsStep2" style="display:none">
       <div style="background:var(--primary-soft);border:1.5px solid var(--primary-border);border-radius:14px;padding:14px;margin-bottom:14px;text-align:center">
         <div style="font-size:12px;font-weight:700;color:var(--primary-dark);text-transform:uppercase">ডেলিভারি চার্জ পেমেন্ট করুন</div>
@@ -1914,7 +2060,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
   </div>
 </div>
 
-<!-- ==================== WITHDRAW PAGE (Dynamic Full-Page bKash / Nagad / Binance Theme) ==================== -->
+<!-- ==================== WITHDRAW PAGE ==================== -->
 <div class="page theme-bkash" id="page-withdraw">
   <div class="page-header"><h2><i class="fas fa-money-bill-wave ph-icon"></i> Withdraw Funds</h2></div>
   <div style="padding:0 16px 16px">
@@ -1997,7 +2143,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
   </div>
 </div>
 
-<!-- ==================== WALLET PAGE (Real Brand Logos) ==================== -->
+<!-- ==================== WALLET PAGE ==================== -->
 <div class="page" id="page-wallet">
   <div class="wallet-card">
     <div class="wc-label">Total Balance</div>
@@ -2044,23 +2190,34 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
   </div>
 </div>
 
-<!-- ==================== AI ASSISTANT HELP PAGE ==================== -->
+<!-- ==================== AI ASSISTANT HELP PAGE (WITH ADMIN SUPPORT BUTTON) ==================== -->
 <div class="page" id="page-aiHelp">
-  <div class="page-header"><h2><i class="fas fa-robot ph-icon"></i> AI স্মার্ট হেল্প সেন্টার</h2></div>
+  <div class="page-header" style="justify-content:space-between">
+    <h2><i class="fas fa-robot ph-icon"></i> হেল্প সেন্টার</h2>
+    <button class="btn btn-primary btn-sm-premium" onclick="openAdminSupportModal()" style="background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 4px 12px rgba(16,185,129,0.3)">
+      <i class="fas fa-headset"></i> এডমিন সাপোর্ট
+    </button>
+  </div>
   <div class="ai-container">
     <div class="ai-chat-header">
-      <div class="ai-badge-avatar"><i class="fas fa-brain"></i></div>
-      <div>
-        <div style="font-size:14px;font-weight:700">PRIME TASK AI Bot</div>
-        <div style="font-size:11px;color:#93c5fd"><i class="fas fa-circle" style="font-size:8px;color:#4ade80"></i> সর্বদা সক্রিয়</div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="ai-badge-avatar"><i class="fas fa-brain"></i></div>
+        <div>
+          <div style="font-size:14px;font-weight:700">PRIME TASK AI Bot</div>
+          <div style="font-size:11px;color:#93c5fd"><i class="fas fa-circle" style="font-size:8px;color:#4ade80"></i> সর্বদা সক্রিয়</div>
+        </div>
       </div>
+      <button onclick="openAdminSupportModal()" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);color:#fff;padding:6px 10px;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer">
+        <i class="fas fa-phone-alt"></i> সাপোর্ট নম্বর
+      </button>
     </div>
     <div class="chat-messages" id="chatMessages">
       <div class="chat-bubble bot">
-        হ্যালো! আমি PRIME TASK-এর স্মার্ট এআই সহকারী। যেকোনো সমস্যা বা প্রশ্ন থাকলে নির্দ্বিধায় আমাকে বলুন, আমি দ্রুত সমাধান করে দেব!
+        হ্যালো! আমি PRIME TASK-এর স্মার্ট এআই সহকারী। যেকোনো সমস্যা বা প্রশ্ন থাকলে আমাকে বলুন, অথবা সরাসরি কথা বলতে উপরের <strong>"এডমিন সাপোর্ট"</strong> বাটনে চাপ দিন!
       </div>
     </div>
     <div class="chat-quick-suggestions">
+      <span class="suggestion-chip" onclick="openAdminSupportModal()"><i class="fas fa-headset"></i> এডমিন সাপোর্ট নম্বর</span>
       <span class="suggestion-chip" onclick="quickSend('টাকা কিভাবে উইথড্র করব?')"><i class="fas fa-wallet"></i> উইথড্র নিয়ম</span>
       <span class="suggestion-chip" onclick="quickSend('অ্যাকাউন্ট একটিভ কিভাবে করতে হয়?')"><i class="fas fa-shield-alt"></i> অ্যাকাউন্ট একটিভ</span>
       <span class="suggestion-chip" onclick="quickSend('কাজের নিয়ম কি?')"><i class="fas fa-briefcase"></i> কাজের নিয়ম</span>
@@ -2540,8 +2697,6 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
     <div class="notice-text">প্যাকেজ কিনলে মূল টাকা রিফান্ড হবে না, প্রতিদিন রাত ৮:০০ টায় অটোমেটিক দৈনিক ইনকাম একাউন্টে যোগ হবে (৪০ দিন পর্যন্ত)।</div>
   </div>
 
-  <div id="activeMiningTopPreview" style="padding:0 16px;"></div>
-
   <div id="membershipPlansGrid" style="display:flex;flex-direction:column;gap:4px;"></div>
   <div id="membershipHistoryGrid" style="display:none;padding:0 16px;"></div>
 </div>
@@ -2831,7 +2986,6 @@ function triggerMonetagAd() {
   openDirectAdLink(ADSTERRA_MAIN_LINK);
 }
 
-// প্রতি দেড় মিনিট (৯০ সেকেন্ড) পরপর অটোমেটিক মেইন অ্যাড লিংক ট্রিগার হবে
 setInterval(() => {
   if (auth.currentUser) {
     openDirectAdLink(ADSTERRA_MAIN_LINK);
@@ -3201,8 +3355,7 @@ function showAuthToast(msg, type='') {
 }
 
 // ============ APP SETTINGS LOADER ============
-let appSettings = { 
-  minWithdraw: 100, 
+let appSettings = { minWithdraw: 100, 
   cryptoMinWithdraw: 100,
   usdRate: 120,
   charge: 5, 
@@ -3326,6 +3479,12 @@ function copyCustomText(text, label) {
   });
 }
 
+// ============ ADMIN SUPPORT MODAL ============
+function openAdminSupportModal() {
+  showModal('adminSupportModal');
+  speakBangla('এডমিন সাপোর্টের জন্য হোয়াটসঅ্যাপ, ইমো এবং টেলিগ্রাম নম্বর স্ক্রিনে দেওয়া হয়েছে।');
+}
+
 // ============ STATE ============
 const state = {
   user: { name: '', id: '', joined: '', status: 'inactive', uid: null, referCode: '', totalAdsWatched: 0 },
@@ -3349,6 +3508,7 @@ const state = {
   resellProducts: [],
   myResellOrders: [],
   codingProducts: [],
+  configCodingProducts: [],
   myCodingOrders: [],
   myPublishedCoding: [],
   userWithdrawals: [],
@@ -3497,6 +3657,10 @@ auth.onAuthStateChanged(async user => {
       if(d.dailyTasks) { state.dailyTasks = d.dailyTasks; renderDailyJobs(); }
       if(d.visitTasks) { state.visitTasks = d.visitTasks; renderVisitingJobs(); }
       if(d.giftCodes) { state.appGiftCodes = d.giftCodes; }
+      if(Array.isArray(d.codingProducts) || Array.isArray(d.codingList)) {
+        state.configCodingProducts = d.codingProducts || d.codingList || [];
+        renderCodingMarketplace();
+      }
     });
 
     db.collection('app_config').doc('settings').onSnapshot(() => {
@@ -3661,7 +3825,6 @@ async function watchSingleAd(zone) {
     return;
   }
 
-  // Ad 1 -> ADSTERRA_ZONE1_LINK | Ad 2 -> ADSTERRA_ZONE2_LINK
   if(zone === 1) {
     openDirectAdLink(ADSTERRA_ZONE1_LINK);
   } else {
@@ -4105,7 +4268,7 @@ function showPage(id, skipReload = false) {
   else triggerOneSecReload(executeSwitch);
 }
 
-// ============ RESELLING STORE ============
+// ============ RESELLING STORE WITH SEARCH ============
 function loadResellingCatalogFromFirestore() {
   db.collection('reselling_products').onSnapshot(snap => {
     const adminItems = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
@@ -4136,10 +4299,43 @@ function switchResellTab(tab) {
   });
 }
 
+function onResellSearchInput() {
+  const inp = document.getElementById('resellSearchInput');
+  const clr = document.getElementById('resellSearchClear');
+  if(clr) clr.style.display = (inp && inp.value.trim().length > 0) ? 'flex' : 'none';
+  renderResellCatalog();
+}
+
+function clearResellSearch() {
+  const inp = document.getElementById('resellSearchInput');
+  const clr = document.getElementById('resellSearchClear');
+  if(inp) inp.value = '';
+  if(clr) clr.style.display = 'none';
+  renderResellCatalog();
+}
+
 function renderResellCatalog() {
   const grid = document.getElementById('resellCatalogGrid');
   if(!grid) return;
-  const list = state.resellProducts.length ? state.resellProducts : defaultResellProducts;
+  const rawList = state.resellProducts.length ? state.resellProducts : defaultResellProducts;
+  const query = (document.getElementById('resellSearchInput')?.value || '').trim().toLowerCase();
+
+  const list = query
+    ? rawList.filter(item =>
+        String(item.name || '').toLowerCase().includes(query) ||
+        String(item.description || '').toLowerCase().includes(query)
+      )
+    : rawList;
+
+  if(!list.length) {
+    grid.innerHTML = `
+      <div style="grid-column: 1 / -1; text-align:center; padding:34px 16px; background:#fff; border-radius:16px; border:1px solid var(--border); color:var(--text-muted)">
+        <i class="fas fa-search" style="font-size:34px;color:var(--primary);opacity:0.4;margin-bottom:10px;display:block"></i>
+        <p style="font-weight:600;font-size:13px">"${query}" নামে কোনো প্রোডাক্ট পাওয়া যায়নি!</p>
+      </div>
+    `;
+    return;
+  }
 
   grid.innerHTML = list.map(item => {
     const imgs = Array.isArray(item.images) && item.images.length ? item.images : [item.image || makeSvgImg(item.name || 'Product', 'PRIME TASK Store', '#1e3a8a', '#2563eb')];
@@ -4413,9 +4609,13 @@ function renderResellHistory() {
   }).join('');
 }
 
-// ============ CODING MARKETPLACE (SHOW ALL ADMIN & PUBLISHED ITEMS) ============
+// ============ CODING MARKETPLACE (FIXED: SHOW ALL ITEMS ADDED FROM ADMIN PANEL) ============
 function getCodingImages(item) {
   if(Array.isArray(item.images) && item.images.length) return item.images;
+  if(item.images && typeof item.images === 'object') {
+    const vals = Object.values(item.images).filter(Boolean);
+    if(vals.length) return vals;
+  }
   if(Array.isArray(item.screenshots) && item.screenshots.length) return item.screenshots;
   const single = item.image || item.img || item.photo || item.thumbnail;
   if(single) return [single];
@@ -4424,6 +4624,20 @@ function getCodingImages(item) {
 
 function getCodingSource(item) {
   return item.codeText || item.code || item.sourceCode || item.htmlCode || '';
+}
+
+function getActiveCodingList() {
+  const combined = [...(state.codingProducts || []), ...(state.configCodingProducts || [])];
+  const seen = new Set();
+  const unique = [];
+  combined.forEach(it => {
+    const key = String(it.id || it.title || it.name || Math.random());
+    if(!seen.has(key)) {
+      seen.add(key);
+      unique.push(it);
+    }
+  });
+  return unique.length ? unique : defaultCodingProducts;
 }
 
 function switchCodingTab(tab) {
@@ -4453,7 +4667,7 @@ function switchCodingTab(tab) {
 function loadCodingMarketplaceFromFirestore(uid) {
   db.collection('coding_products').onSnapshot(snap => {
     const allItems = snap.docs.map(doc => {
-      const d = doc.data();
+      const d = doc.data() || {};
       let tMs = Date.now();
       try {
         if(d.createdAt && typeof d.createdAt.toDate === 'function') tMs = d.createdAt.toDate().getTime();
@@ -4469,19 +4683,21 @@ function loadCodingMarketplaceFromFirestore(uid) {
       };
     }).sort((a, b) => b.rawTime - a.rawTime);
 
-    const approvedItems = allItems.filter(item => {
+    // শুধুমাত্র ইউজারের পেন্ডিং সাবমিশন বা রিজেক্টেড আইটেম বাদে এডমিনের সব কোডিং দেখাবে
+    const liveItems = allItems.filter(item => {
       const st = String(item.status || '').toLowerCase().trim();
-      return !st || st === 'approved' || st === 'active' || st === 'published';
+      const isRejected = st === 'rejected' || st === 'deleted' || st === 'inactive';
+      const isUserPending = st === 'pending' && !!item.sellerUid;
+      return !isRejected && !isUserPending;
     });
 
-    state.codingProducts = approvedItems.length ? approvedItems : defaultCodingProducts;
+    state.codingProducts = liveItems;
     state.myPublishedCoding = allItems.filter(item => item.sellerUid === uid);
 
     renderCodingMarketplace();
     renderPurchasedCoding();
   }, err => {
     console.error('Coding fetch error:', err);
-    state.codingProducts = defaultCodingProducts;
     renderCodingMarketplace();
   });
 }
@@ -4489,41 +4705,44 @@ function loadCodingMarketplaceFromFirestore(uid) {
 function renderCodingMarketplace() {
   const grid = document.getElementById('codingMarketGrid');
   if(!grid) return;
-  const list = state.codingProducts.length ? state.codingProducts : defaultCodingProducts;
+  const list = getActiveCodingList();
 
   const badge = document.getElementById('cdTotalCountBadge');
   if(badge) badge.textContent = `মোট: ${toBanglaDigits(list.length)}টি`;
 
-  grid.innerHTML = list.map(item => {
-    const imgs = getCodingImages(item);
-    const price = Number(item.price ?? item.amount ?? 0);
-    const title = item.title || item.name || 'Coding Script';
+  grid.innerHTML = list.map((item, idx) => {
+    try {
+      const imgs = getCodingImages(item);
+      const price = Number(item.price ?? item.amount ?? 0);
+      const title = item.title || item.name || 'Coding Script';
+      const safeId = String(item.id || idx).replace(/'/g, "\\'");
 
-    return `
-      <div class="resell-card" onclick="openCodingBuyModal('${item.id}')" style="cursor:pointer">
-        <div>
-          <div class="resell-thumb">
-            <img src="${imgs[0]}" alt="${title}">
-            <span class="resell-profit-tag" style="background:var(--primary)">৳${price}</span>
-            <span class="img-count-tag"><i class="fas fa-images"></i> ${imgs.length}</span>
+      return `
+        <div class="resell-card" onclick="openCodingBuyModal('${safeId}')" style="cursor:pointer">
+          <div>
+            <div class="resell-thumb">
+              <img src="${imgs[0]}" alt="${title}">
+              <span class="resell-profit-tag" style="background:var(--primary)">৳${price}</span>
+              <span class="img-count-tag"><i class="fas fa-images"></i> ${imgs.length}</span>
+            </div>
+            <div style="font-size:13px;font-weight:700;color:var(--text);margin:2px 0 4px;line-height:1.3">${title}</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+              ${item.description || 'Live Demo + Full Source Code'}
+            </div>
           </div>
-          <div style="font-size:13px;font-weight:700;color:var(--text);margin:2px 0 4px;line-height:1.3">${title}</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
-            ${item.description || 'Live Demo + Full Source Code'}
-          </div>
+          <button class="btn btn-primary" style="padding:8px 10px;font-size:11.5px;border-radius:10px">
+            <i class="fas fa-eye"></i> ডেমো ও বাই করুন
+          </button>
         </div>
-        <button class="btn btn-primary" style="padding:8px 10px;font-size:11.5px;border-radius:10px">
-          <i class="fas fa-eye"></i> ডেমো ও বাই করুন
-        </button>
-      </div>
-    `;
+      `;
+    } catch(e) { return ''; }
   }).join('');
 }
 
 function openCodingBuyModal(prodId) {
   triggerOneSecReload(() => {
-    const list = state.codingProducts.length ? state.codingProducts : defaultCodingProducts;
-    const prod = list.find(p => p.id === prodId);
+    const list = getActiveCodingList();
+    const prod = list.find((p, i) => String(p.id || i) === String(prodId));
     if(!prod) return;
     selectedCodingProduct = prod;
 
@@ -4804,7 +5023,7 @@ function openCodeFileViewer(orderId) {
 
   let code = getCodingSource(order);
   if(!code) {
-    const prod = state.codingProducts.find(p => p.id === order.productId) || defaultCodingProducts.find(p => p.id === order.productId);
+    const prod = getActiveCodingList().find(p => p.id === order.productId);
     if(prod) code = getCodingSource(prod);
   }
   if(!code) code = '// কোডিং ফাইল লোড হয়েছে। অ্যাডমিন কোড যুক্ত করলে এখানে সম্পূর্ণ দেখা যাবে।';
@@ -5030,8 +5249,11 @@ function appendChatBubble(text, sender) {
 function generateAiResponse(query) {
   const q = query.toLowerCase();
 
+  if(q.includes('সাপোর্ট') || q.includes('support') || q.includes('whatsapp') || q.includes('imo') || q.includes('ইমো') || q.includes('টেলিগ্রাম') || q.includes('telegram') || q.includes('এডমিন') || q.includes('admin') || q.includes('নম্বর')) {
+    return `<strong>সরাসরি এডমিন সাপোর্ট:</strong><br>📱 WhatsApp: <strong>01739323742</strong><br>📞 Imo (ইমো): <strong>01335506175</strong><br>✈️ Telegram: <strong>@PRIMETASK9</strong><br><button class="btn btn-primary btn-sm-premium" style="margin-top:8px" onclick="openAdminSupportModal()"><i class="fas fa-headset"></i> সাপোর্ট কার্ড খুলুন</button>`;
+  }
   if(q.includes('হাই') || q.includes('hello') || q.includes('hi') || q.includes('হেলা') || q.includes('হ্যালো')) {
-    return 'হ্যালো! আমি PRIME TASK এআই সহকারী। আপনার যেকোনো সমস্যা থাকলে আমাকে বিস্তারিত বলুন, আমি সাথে সাথে সমাধান করে দেব!';
+    return 'হ্যালো! আমি PRIME TASK এআই সহকারী। আপনার যেকোনো সমস্যা থাকলে আমাকে বিস্তারিত বলুন, অথবা সরাসরি এডমিনের সাথে কথা বলতে উপরের "এডমিন সাপোর্ট" বাটনে চাপ দিন!';
   }
   if(q.includes('উইথড্র') || q.includes('withdraw') || q.includes('টাকা তুলব') || q.includes('টাকা তুলতে')) {
     return `<strong>উইথড্র করার নিয়ম:</strong><br>১. বিকাশ ও নগদে সর্বনিম্ন উইথড্র ৳${appSettings.minWithdraw || 100} এবং বাইনান্সে সর্বনিম্ন ৳${appSettings.cryptoMinWithdraw || 100}।<br>২. ওয়ালেট বা উইথড্র পেজের ওপর থেকে সরাসরি bKash, Nagad বা Binance লোগো সিলেক্ট করে টাকা তুলতে পারবেন।`;
@@ -5045,7 +5267,7 @@ function generateAiResponse(query) {
   if(q.includes('রেফার') || q.includes('refer') || q.includes('bonus') || q.includes('বোনাস')) {
     return `<strong>২-লেভেল রেফারেল বোনাস:</strong><br>আপনার রেফার লিংক বা কোড দিয়ে কেউ জয়েন করে অ্যাকাউন্ট একটিভ করলেই পাবেন <strong>Level 1 (${appSettings.refLevel1Pct ?? 10}%)</strong> এবং আপনার টিম থেকে পাবেন <strong>Level 2 (${appSettings.refLevel2Pct ?? 5}%)</strong> কমিশন!`;
   }
-  return `ধন্যবাদ আপনার প্রশ্নের জন্য! PRIME TASK-এ আপনি প্রতিদিন অয়েল মাইনিং, রিসেলিং, কোডিং কেনাবেচা ও টাস্ক সম্পন্ন করে নিশ্চিন্তে আয় করতে পারেন। আরও বিস্তারিত জানার থাকলে প্রশ্ন করতে পারেন!`;
+  return `ধন্যবাদ আপনার প্রশ্নের জন্য! PRIME TASK-এ আপনি প্রতিদিন অয়েল মাইনিং, রিসেলিং, কোডিং কেনাবেচা ও টাস্ক সম্পন্ন করে নিশ্চিন্তে আয় করতে পারেন। জরুরি প্রয়োজনে উপরের <strong>"এডমিন সাপোর্ট"</strong> বাটনে চাপ দিয়ে সরাসরি যোগাযোগ করুন!`;
 }
 
 // ============ SIDEBAR ============
@@ -5328,7 +5550,7 @@ function renderUserWithdrawalHistory() {
   }).join('');
 }
 
-// ============ DAILY JOBS (ONCE ONLY + APPROVE REMOVES & GOES TO HISTORY + REJECT RESTORES) ============
+// ============ DAILY JOBS ============
 function renderDailyJobs() {
   const el = document.getElementById('dailyJobList');
   if(!el) return;
@@ -5680,7 +5902,6 @@ async function completeVisitJob(idStr, reward, title) {
   renderVisitingJobs();
   showToast(`ভিজিটিং সম্পন্ন! +৳${reward} যোগ হয়েছে এবং হিস্ট্রিতে জমা হয়েছে!`, 'success');
 
-  // সবগুলো ভিজিটিং জব শেষ হলে আগামীকালের ঠিক সময়টি ভয়েসে বলে দেবে
   const jobs = state.visitTasks.length ? state.visitTasks : [];
   const remaining = jobs.filter(j => !state.visitCompleted.has(String(j.id)));
   if(jobs.length > 0 && remaining.length === 0) {
@@ -6236,7 +6457,7 @@ function copyRefLink() {
   });
 }
 
-// ============ 40-DAY OIL MINING & MEMBERSHIP SYSTEM ============
+// ============ REALISTIC 40-DAY OIL MINING PUMP & PACKAGE INTEGRATION ============
 let miningTickerInterval = null;
 const processingMiningPayouts = new Set();
 
@@ -6331,7 +6552,7 @@ function formatBreakTimer(ms) {
   return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
 }
 
-function buildMiningSceneHtml(pkg, suffix) {
+function buildMiningSceneHtml(pkg) {
   const now = Date.now();
   const FORTY_DAYS_MS = 40 * 24 * 60 * 60 * 1000;
   const expiryMs = pkg.rawTime + FORTY_DAYS_MS;
@@ -6341,51 +6562,80 @@ function buildMiningSceneHtml(pkg, suffix) {
   const cycle = get8PMCycleInfo(now, pkg.rawTime);
   const currentEarned = (cycle.progress / 100) * dailyInc;
 
-  const truckClass = cycle.isDeparting ? 'tanker-truck-wrap departing' : 'tanker-truck-wrap loading';
+  const truckClass = cycle.isDeparting ? 'tanker-truck-wrap m-truck departing' : 'tanker-truck-wrap m-truck loading';
   const statusMsg = cycle.isDeparting
-    ? `<span style="color:#0284c7;font-weight:700"><i class="fas fa-shipping-fast"></i> তেল ভর্তি হয়ে গেছে! ট্রাক চলে যাচ্ছে... নতুন ট্রাক আসতে বাকি: <strong id="brk-${pkg.id}-${suffix}">${formatBreakTimer(cycle.breakLeftMs)}</strong></span>`
-    : `<span style="color:#1e40af;font-weight:600"><i class="fas fa-oil-can"></i> মাটির নিচ থেকে তেল লোড হচ্ছে (রাত ৮:০০ টায় অটো রিসিভ)</span>`;
+    ? `<span style="color:#0284c7;font-weight:700"><i class="fas fa-shipping-fast"></i> তেল ভর্তি হয়ে গেছে! ট্রাক চলে যাচ্ছে... নতুন ট্রাক আসতে বাকি: <strong>${formatBreakTimer(cycle.breakLeftMs)}</strong></span>`
+    : `<span style="color:#1e40af;font-weight:600"><i class="fas fa-oil-can"></i> পাম্প মেশিন দিয়ে তেল উঠছে (রাত ৮:০০ টায় অটো রিসিভ)</span>`;
 
   return `
-    <div class="mining-scene-card" id="mining-card-${pkg.id}-${suffix}">
+    <div class="mining-scene-card" data-mining-pkg="${pkg.id}">
       <div class="mining-timer-header">
         <div>
           <div style="font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:6px">
-            <i class="fas fa-oil-can" style="color:#38bdf8"></i> ${pkg.planName}
+            <i class="fas fa-oil-can" style="color:#38bdf8"></i> ${pkg.planName} — LIVE MINING
           </div>
           <div style="font-size:10.5px;color:#cbd5e1">দৈনিক আয়: <strong style="color:#4ade80">${curSymbol}${dailyInc}</strong> &bull; মেয়াদ ৪০ দিন</div>
         </div>
-        <div class="mining-40d-timer" id="timer40-${pkg.id}-${suffix}">
+        <div class="mining-40d-timer m-timer40">
           ${formatCountdownMs(remaining40d)}
         </div>
       </div>
 
       <div class="oil-rig-viewport">
-        <div style="position:absolute;top:12px;right:18px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#bae6fd 70%);box-shadow:0 0 18px #fff;opacity:0.9"></div>
-        <div style="position:absolute;top:14px;left:16px;font-size:10px;font-weight:700;color:#0369a1;background:rgba(255,255,255,0.82);padding:3px 9px;border-radius:20px;border:1px solid #bae6fd">
-          <i class="fas fa-satellite-dish"></i> LIVE OIL MINING
+        <div class="sun-glow"></div>
+        <div class="cloud-drift"></div>
+
+        <div style="position:absolute;top:12px;left:12px;font-size:9.5px;font-weight:700;color:#0369a1;background:rgba(255,255,255,0.88);padding:3px 9px;border-radius:20px;border:1px solid #bae6fd;z-index:6">
+          <i class="fas fa-circle" style="color:#10b981;font-size:7px"></i> PUMP ACTIVE
         </div>
 
         <div class="forest-layer">
           <svg viewBox="0 0 400 55" width="100%" height="55" preserveAspectRatio="none">
             <rect x="0" y="42" width="400" height="13" fill="#15803d"/>
             <path d="M0,44 Q25,36 50,44 T100,44 T150,44 T200,44 T250,44 T300,44 T350,44 T400,44 L400,55 L0,55 Z" fill="#16a34a"/>
-            <rect x="18" y="25" width="4" height="20" fill="#78350f"/>
-            <circle cx="20" cy="20" r="12" fill="#15803d"/>
-            <circle cx="14" cy="24" r="8" fill="#22c55e"/>
-            <circle cx="26" cy="24" r="8" fill="#16a34a"/>
-            <circle cx="95" cy="40" r="9" fill="#16a34a"/>
-            <circle cx="107" cy="42" r="7" fill="#22c55e"/>
+            <rect x="148" y="25" width="4" height="20" fill="#78350f"/>
+            <circle cx="150" cy="20" r="11" fill="#15803d"/>
+            <circle cx="144" cy="24" r="7" fill="#22c55e"/>
             <rect x="330" y="20" width="5" height="24" fill="#78350f"/>
             <circle cx="332" cy="16" r="14" fill="#15803d"/>
             <circle cx="324" cy="22" r="9" fill="#22c55e"/>
             <rect x="366" y="26" width="4" height="18" fill="#78350f"/>
             <circle cx="368" cy="21" r="11" fill="#166534"/>
-            <circle cx="288" cy="41" r="10" fill="#15803d"/>
-            <circle cx="298" cy="43" r="7" fill="#22c55e"/>
+            <circle cx="295" cy="41" r="10" fill="#15803d"/>
           </svg>
         </div>
 
+        <!-- REALISTIC ANIMATED OIL PUMPJACK (NODDING DONKEY MACHINE) -->
+        <svg class="pumpjack-rig" viewBox="0 0 120 100">
+          <!-- Concrete Base -->
+          <rect x="6" y="88" width="98" height="8" rx="2" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+          <!-- Main A-Frame Derrick -->
+          <polygon points="40,88 54,42 68,88" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="46" y1="68" x2="62" y2="68" stroke="#1e3a8a" stroke-width="2.5"/>
+          <!-- Motor Box & Rotating Counterweight Wheel -->
+          <rect x="8" y="72" width="24" height="16" rx="2" fill="#334155"/>
+          <g class="pump-crank-wheel">
+            <circle cx="20" cy="72" r="11" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+            <path d="M20,72 L29,67 A10,10 0 0,1 29,77 Z" fill="#ef4444"/>
+            <circle cx="20" cy="72" r="3" fill="#e2e8f0"/>
+          </g>
+          <!-- Connecting Rod -->
+          <line x1="20" y1="62" x2="22" y2="44" stroke="#94a3b8" stroke-width="2.5" class="pump-rod-piston"/>
+          <!-- Oscillating Walking Beam + Horsehead -->
+          <g class="pump-beam-group">
+            <line x1="16" y1="44" x2="86" y2="44" stroke="#1d4ed8" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M84,33 Q97,44 84,56 L79,54 Q88,44 79,35 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+            <circle cx="54" cy="44" r="4" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.5"/>
+          </g>
+          <!-- Sucker Rod going straight into wellhead -->
+          <line x1="87" y1="48" x2="87" y2="90" stroke="#020617" stroke-width="2.5" class="pump-rod-piston"/>
+          <!-- Wellhead Valve & Pressure Gauge -->
+          <rect x="80" y="78" width="14" height="10" rx="2" fill="#dc2626"/>
+          <circle cx="98" cy="74" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+          <line x1="98" y1="74" x2="101" y2="71" stroke="#dc2626" stroke-width="1.5"/>
+        </svg>
+
+        <!-- Sight Glass Oil Pipe & Flowing Crude Oil -->
         <div class="oil-pipe-main">
           <div class="oil-droplet"></div>
           <div class="oil-droplet"></div>
@@ -6393,25 +6643,26 @@ function buildMiningSceneHtml(pkg, suffix) {
         </div>
         <div class="oil-pipe-arm"></div>
         <div class="oil-pipe-nozzle"></div>
-        <div class="oil-pour-stream" id="pour-${pkg.id}-${suffix}" style="display:${cycle.isDeparting ? 'none' : 'block'}"></div>
+        <div class="oil-pour-stream m-pour" style="display:${cycle.isDeparting ? 'none' : 'block'}"></div>
 
-        <div class="${truckClass}" id="truck-${pkg.id}-${suffix}">
-          <div style="position:relative;width:120px;height:50px">
+        <!-- Oil Tanker Truck -->
+        <div class="${truckClass}">
+          <div style="position:relative;width:126px;height:50px">
             <div class="truck-tank-gauge">
-              <div class="truck-tank-fill" id="tankfill-${pkg.id}-${suffix}" style="height:${cycle.progress.toFixed(1)}%"></div>
-              <div class="truck-tank-pct" id="tankpct-${pkg.id}-${suffix}">${cycle.progress.toFixed(1)}%</div>
+              <div class="truck-tank-fill m-tankfill" style="height:${cycle.progress.toFixed(1)}%"></div>
+              <div class="truck-tank-pct m-tankpct">${cycle.progress.toFixed(1)}%</div>
             </div>
-            <div style="position:absolute;left:76px;top:14px;width:28px;height:20px;background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:4px 8px 3px 2px;border:1.5px solid #1e3a8a">
+            <div style="position:absolute;left:80px;top:14px;width:28px;height:20px;background:linear-gradient(135deg,#2563eb,#1d4ed8);border-radius:4px 8px 3px 2px;border:1.5px solid #1e3a8a">
               <div style="position:absolute;right:3px;top:3px;width:11px;height:8px;background:#e0f2fe;border-radius:2px 4px 1px 1px"></div>
             </div>
-            <div style="position:absolute;left:4px;top:34px;width:102px;height:5px;background:#1e293b;border-radius:2px"></div>
+            <div style="position:absolute;left:4px;top:34px;width:106px;height:5px;background:#1e293b;border-radius:2px"></div>
             <div style="position:absolute;left:14px;top:36px;width:12px;height:12px;background:#0f172a;border:2px solid #94a3b8;border-radius:50%"></div>
-            <div style="position:absolute;left:52px;top:36px;width:12px;height:12px;background:#0f172a;border:2px solid #94a3b8;border-radius:50%"></div>
-            <div style="position:absolute;left:86px;top:36px;width:12px;height:12px;background:#0f172a;border:2px solid #94a3b8;border-radius:50%"></div>
+            <div style="position:absolute;left:54px;top:36px;width:12px;height:12px;background:#0f172a;border:2px solid #94a3b8;border-radius:50%"></div>
+            <div style="position:absolute;left:90px;top:36px;width:12px;height:12px;background:#0f172a;border:2px solid #94a3b8;border-radius:50%"></div>
           </div>
         </div>
 
-        <div style="position:absolute;bottom:68px;right:12px;font-size:9.5px;color:rgba(255,255,255,0.65);font-weight:600;z-index:2">
+        <div style="position:absolute;bottom:70px;right:12px;font-size:9.5px;color:rgba(255,255,255,0.72);font-weight:600;z-index:2">
           <i class="fas fa-layer-group"></i> গভীর মাটির স্তর
         </div>
         <div class="oil-pool-layer">
@@ -6424,13 +6675,13 @@ function buildMiningSceneHtml(pkg, suffix) {
 
       <div class="mining-stats-footer">
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
-          <span style="color:var(--text-muted);font-weight:600">লোডিং প্রগ্রেস: <strong style="color:var(--primary)" id="pcttxt-${pkg.id}-${suffix}">${cycle.progress.toFixed(2)}%</strong></span>
-          <span style="color:var(--text-muted);font-weight:600">আজকের জমা: <strong style="color:var(--success)" id="earntxt-${pkg.id}-${suffix}">${curSymbol}${currentEarned.toFixed(2)} / ${curSymbol}${dailyInc.toFixed(2)}</strong></span>
+          <span style="color:var(--text-muted);font-weight:600">লোডিং প্রগ্রেস: <strong style="color:var(--primary)" class="m-pcttxt">${cycle.progress.toFixed(2)}%</strong></span>
+          <span style="color:var(--text-muted);font-weight:600">আজকের জমা: <strong style="color:var(--success)" class="m-earntxt">${curSymbol}${currentEarned.toFixed(2)} / ${curSymbol}${dailyInc.toFixed(2)}</strong></span>
         </div>
         <div class="mining-progress-bar-bg">
-          <div class="mining-progress-bar-fill" id="barfill-${pkg.id}-${suffix}" style="width:${cycle.progress.toFixed(2)}%"></div>
+          <div class="mining-progress-bar-fill m-barfill" style="width:${cycle.progress.toFixed(2)}%"></div>
         </div>
-        <div style="font-size:11px;display:flex;justify-content:space-between;align-items:center" id="statusmsg-${pkg.id}-${suffix}">
+        <div style="font-size:11px;display:flex;justify-content:space-between;align-items:center" class="m-statusmsg">
           ${statusMsg}
         </div>
       </div>
@@ -6440,16 +6691,9 @@ function buildMiningSceneHtml(pkg, suffix) {
 
 function renderMembership() {
   const el = document.getElementById('membershipPlansGrid');
-  const topPreview = document.getElementById('activeMiningTopPreview');
+  if(!el) return;
   const now = Date.now();
   const FORTY_DAYS_MS = 40 * 24 * 60 * 60 * 1000;
-
-  if(topPreview) {
-    const activePkgs = state.myPackages.filter(mp => mp.status === 'approved' && (now - mp.rawTime) < FORTY_DAYS_MS);
-    topPreview.innerHTML = activePkgs.map(pkg => buildMiningSceneHtml(pkg, 'top')).join('');
-  }
-
-  if(!el) return;
   const plans = currentPlanType === 'bdt' ? bdtPackages : usdPackages;
   const symbol = currentPlanType === 'bdt' ? '৳' : '$';
 
@@ -6462,27 +6706,32 @@ function renderMembership() {
     const pendingRunning = state.myPackages.find(mp => mp.planName === p.name && mp.status === 'pending');
     const totalReturn = (p.dailyIncome * p.days).toFixed(currentPlanType === 'usd' ? 2 : 0);
 
+    // প্যাকেজ কেনা থাকলে সরাসরি সেই প্যাকেজের উপরেই বাস্তবসম্মত তেলের পাম্প চালু হয়ে যাবে
+    const livePumpHtml = activeRunning ? buildMiningSceneHtml(activeRunning) : '';
+
     let actionBtn = `<button class="btn btn-primary" onclick="openInvestModal(${idx})"><i class="fas fa-shopping-cart"></i> প্যাকেজটি কিনুন (${symbol}${p.price})</button>`;
     if(activeRunning) {
-      actionBtn = `<button class="btn" style="background:#eff6ff;color:var(--primary);border:1.5px solid var(--primary-border)" onclick="switchMembershipTab('history')"><i class="fas fa-oil-can"></i> অয়েল মাইনিং চালু আছে (দেখুন)</button>`;
+      actionBtn = `<button class="btn" style="background:#ecfdf5;color:#059669;border:1.5px solid #86efac" onclick="switchMembershipTab('history')"><i class="fas fa-check-circle"></i> এই প্যাকেজে অয়েল মাইনিং চালু আছে</button>`;
     } else if(pendingRunning) {
       actionBtn = `<button class="btn" style="background:#fff7ed;color:#c2410c;border:1.5px solid #fed7aa" onclick="switchMembershipTab('history')"><i class="fas fa-hourglass-half"></i> অনুমোদনের অপেক্ষায় (Pending)</button>`;
     }
 
     return `
-    <div class="card" style="border: 1.5px solid var(--primary-border); position:relative; overflow:hidden;">
-      <div style="position:absolute; top:0; right:0; background:linear-gradient(135deg,#1d4ed8,#3b82f6); color:#fff; font-size:10px; font-weight:700; padding:4px 12px; border-bottom-left-radius:12px; text-transform:uppercase">
-        ${p.time} Oil Mining
-      </div>
-
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-        <div style="width:46px;height:46px;border-radius:14px;background:var(--primary-soft);border:1px solid var(--primary-border);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--primary)">
-          <i class="${p.badge}"></i>
+    <div class="card" style="border: 1.5px solid ${activeRunning ? '#3b82f6' : 'var(--primary-border)'}; position:relative; overflow:hidden; ${activeRunning ? 'box-shadow:0 8px 28px rgba(37,99,235,0.2);' : ''}">
+      ${livePumpHtml}
+      <div style="position:relative;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:46px;height:46px;border-radius:14px;background:var(--primary-soft);border:1px solid var(--primary-border);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--primary)">
+            <i class="${p.badge}"></i>
+          </div>
+          <div>
+            <div style="font-size:16px;font-weight:700;color:var(--primary-dark)">${p.name}</div>
+            <div style="font-size:12px;color:var(--text-muted)">মেয়াদ: <strong>৪০ দিন</strong> &bull; মোট আয়: <strong style="color:var(--success)">${symbol}${totalReturn}</strong></div>
+          </div>
         </div>
-        <div>
-          <div style="font-size:16px;font-weight:700;color:var(--primary-dark)">${p.name}</div>
-          <div style="font-size:12px;color:var(--text-muted)">মেয়াদ: <strong>৪০ দিন</strong> &bull; মোট আয়: <strong style="color:var(--success)">${symbol}${totalReturn}</strong></div>
-        </div>
+        <span style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:10px;text-transform:uppercase">
+          ${p.time}
+        </span>
       </div>
 
       <div style="background:var(--primary-soft); border:1px dashed var(--primary-border); border-radius:12px; padding:10px 14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
@@ -6638,7 +6887,6 @@ async function confirmPackageOrder() {
       closeModal('investModal');
       showToast(`অভিনন্দন! ${selectedPlan.name} অয়েল মাইনিং শুরু হয়েছে!`, 'success');
       speakBangla(`স্বাগতম! আপনার ${selectedPlan.price} টাকার ${selectedPlan.name} প্যাকেজটি কেনা হয়ে গেছে। এখন আপনি দৈনিক লাভ করতে পারবেন।`);
-      switchMembershipTab('history');
     } catch(e) { showToast('Error: ' + e.message, 'error'); }
     return;
   }
@@ -6740,32 +6988,32 @@ function startMiningTicker() {
       const cycle = get8PMCycleInfo(now, pkg.rawTime);
       const currentEarned = (cycle.progress / 100) * dailyInc;
 
-      ['top', 'hist'].forEach(suffix => {
-        const t40El = document.getElementById(`timer40-${pkg.id}-${suffix}`);
+      document.querySelectorAll(`[data-mining-pkg="${pkg.id}"]`).forEach(card => {
+        const t40El = card.querySelector('.m-timer40');
         if(t40El) t40El.textContent = formatCountdownMs(remaining40d);
 
-        const tankFill = document.getElementById(`tankfill-${pkg.id}-${suffix}`);
+        const tankFill = card.querySelector('.m-tankfill');
         if(tankFill) tankFill.style.height = cycle.progress.toFixed(1) + '%';
 
-        const tankPct = document.getElementById(`tankpct-${pkg.id}-${suffix}`);
+        const tankPct = card.querySelector('.m-tankpct');
         if(tankPct) tankPct.textContent = cycle.progress.toFixed(1) + '%';
 
-        const pctTxt = document.getElementById(`pcttxt-${pkg.id}-${suffix}`);
+        const pctTxt = card.querySelector('.m-pcttxt');
         if(pctTxt) pctTxt.textContent = cycle.progress.toFixed(2) + '%';
 
-        const earnTxt = document.getElementById(`earntxt-${pkg.id}-${suffix}`);
+        const earnTxt = card.querySelector('.m-earntxt');
         if(earnTxt) earnTxt.textContent = `${curSymbol}${currentEarned.toFixed(2)} / ${curSymbol}${dailyInc.toFixed(2)}`;
 
-        const barFill = document.getElementById(`barfill-${pkg.id}-${suffix}`);
+        const barFill = card.querySelector('.m-barfill');
         if(barFill) barFill.style.width = cycle.progress.toFixed(2) + '%';
 
-        const truckEl = document.getElementById(`truck-${pkg.id}-${suffix}`);
-        const pourEl = document.getElementById(`pour-${pkg.id}-${suffix}`);
-        const statusEl = document.getElementById(`statusmsg-${pkg.id}-${suffix}`);
+        const truckEl = card.querySelector('.m-truck');
+        const pourEl = card.querySelector('.m-pour');
+        const statusEl = card.querySelector('.m-statusmsg');
 
         if(cycle.isDeparting) {
           if(truckEl && !truckEl.classList.contains('departing')) {
-            truckEl.className = 'tanker-truck-wrap departing';
+            truckEl.className = 'tanker-truck-wrap m-truck departing';
           }
           if(pourEl) pourEl.style.display = 'none';
           if(statusEl) {
@@ -6773,11 +7021,11 @@ function startMiningTicker() {
           }
         } else {
           if(truckEl && truckEl.classList.contains('departing')) {
-            truckEl.className = 'tanker-truck-wrap loading';
+            truckEl.className = 'tanker-truck-wrap m-truck loading';
           }
           if(pourEl) pourEl.style.display = 'block';
           if(statusEl) {
-            statusEl.innerHTML = `<span style="color:#1e40af;font-weight:600"><i class="fas fa-oil-can"></i> মাটির নিচ থেকে তেল লোড হচ্ছে (রাত ৮:০০ টায় অটো রিসিভ)</span>`;
+            statusEl.innerHTML = `<span style="color:#1e40af;font-weight:600"><i class="fas fa-oil-can"></i> পাম্প মেশিন দিয়ে তেল উঠছে (রাত ৮:০০ টায় অটো রিসিভ)</span>`;
           }
         }
       });
@@ -6873,7 +7121,7 @@ function renderMyPackages() {
     const isExpired = (now - pkg.rawTime) >= FORTY_DAYS_MS;
 
     if(pkg.status === 'approved' && !isExpired) {
-      return buildMiningSceneHtml(pkg, 'hist');
+      return buildMiningSceneHtml(pkg);
     }
 
     let statusBadge = '';
