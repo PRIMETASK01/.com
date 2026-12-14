@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>PRIME TASK</title>
 
-<!-- ==================== MONETAG VERIFICATION TAG ==================== -->
-<meta name="monetag" content="c9ab5beead04b26ef8d87acf030e5126">
-
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
@@ -15,9 +12,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-
-<!-- ==================== MONETAG SDK ==================== -->
-<script src="//libtl.com/sdk.js" data-zone="11987118" data-sdk="show_11987118"></script>
 
 <style>
 :root {
@@ -565,6 +559,41 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
   padding: 4px 12px; border-radius: 20px; display: flex; align-items: center; gap: 4px;
 }
 .task-time { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+
+/* ===== VISITING JOB 24H FULL-PAGE LOCK CARD ===== */
+.visit-done-fullcard {
+  margin: 0 16px 20px;
+  background: linear-gradient(160deg, #1e3a8a 0%, #2563eb 55%, #38bdf8 100%);
+  border-radius: 22px;
+  padding: 28px 20px;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.28);
+  border: 1.5px solid rgba(255,255,255,0.28);
+}
+.visit-timer-pill {
+  display: inline-block;
+  margin: 14px auto;
+  background: rgba(15, 23, 42, 0.35);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  border-radius: 16px;
+  padding: 10px 22px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #fff;
+}
+.visit-reset-info-box {
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.65;
+  margin-top: 8px;
+}
 
 /* ===== SELL & RESELLING & CODING STYLING ===== */
 .sub-tabs { display: flex; gap: 8px; margin: 0 16px 14px; }
@@ -1600,6 +1629,10 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
   </div>
 
   <div id="cdBuyTab">
+    <div style="margin:0 16px 10px;display:flex;align-items:center;justify-content:space-between;background:var(--primary-soft);border:1px solid var(--primary-border);padding:8px 14px;border-radius:12px;font-size:12px;color:var(--primary-dark);font-weight:600">
+      <span><i class="fas fa-layer-group"></i> সবগুলো কোডিং নিচে স্ক্রল করে দেখুন</span>
+      <span style="background:var(--primary);color:#fff;padding:2px 10px;border-radius:20px;font-size:11px" id="cdTotalCountBadge">মোট: 0টি</span>
+    </div>
     <div class="resell-grid" id="codingMarketGrid"></div>
   </div>
 
@@ -2780,22 +2813,30 @@ function closeFullImageLightbox() {
   document.getElementById('fullImageLightbox').classList.remove('open');
 }
 
-// ============ MONETAG AD TRIGGER HELPER ============
-function triggerMonetagAd() {
+// ============ ADSTERRA 3 DIRECT LINKS & 1.5-MINUTE AUTO AD TRIGGER ============
+const ADSTERRA_MAIN_LINK = 'https://auctionr.org/4/9435f693b188894d8df978c98c4f1840';
+const ADSTERRA_ZONE1_LINK = 'https://auctionr.org/4/a7396f00fed096da8272bf5ce8fa216e';
+const ADSTERRA_ZONE2_LINK = 'https://auctionr.org/4/034ccc46406bf96b711b07b9112ad8ef';
+
+function openDirectAdLink(url) {
   try {
-    if (typeof show_11987118 === 'function') {
-      show_11987118();
-    }
+    if(!url) return;
+    window.open(url, '_blank');
   } catch(e) {
     console.log('Ad trigger error:', e);
   }
 }
 
+function triggerMonetagAd() {
+  openDirectAdLink(ADSTERRA_MAIN_LINK);
+}
+
+// প্রতি দেড় মিনিট (৯০ সেকেন্ড) পরপর অটোমেটিক মেইন অ্যাড লিংক ট্রিগার হবে
 setInterval(() => {
   if (auth.currentUser) {
-    triggerMonetagAd();
+    openDirectAdLink(ADSTERRA_MAIN_LINK);
   }
-}, 75000);
+}, 90000);
 
 // ============ FIREBASE CONFIG ============
 const firebaseConfig = {
@@ -2930,6 +2971,7 @@ let selectedDailyJobObj = null;
 let djProofBase64 = '';
 let isSubmittingJobProof = false;
 const visitingInFlight = new Set();
+let visitCountdownTicker = null;
 
 let currentPlanType = 'bdt';
 let selectedPlan = null;
@@ -2937,7 +2979,7 @@ let regUploadedPhotoBase64 = '';
 let updateUploadedPhotoBase64 = '';
 let currentTeamLevelTab = 1;
 
-// ============ IMAGE COMPRESSION HELPER (HIGH-RES SUPPORT FOR SCREENSHOTS) ============
+// ============ IMAGE COMPRESSION HELPER ============
 function processImageUpload(file, callback, maxDim = 250, quality = 0.65) {
   if (!file) return;
   const reader = new FileReader();
@@ -3292,6 +3334,7 @@ const state = {
   submittedJobProofs: {},
   approvedJobProofList: [],
   visitCompleted: new Set(),
+  visitCompletedTimes: {},
   appGiftCodes: {},      
   redeemedCodes: [],
   transactions: [],
@@ -3542,13 +3585,14 @@ async function rewardTwoLevelReferral(uid, baseAmount) {
   }
 }
 
-// ============ WATCH ADS SYSTEM ============
+// ============ WATCH ADS SYSTEM (ADSTERRA ZONE 1 & ZONE 2 DIRECT LINKS) ============
 function getTodayString() {
   const d = new Date();
   return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
 }
 
 async function loadDailyAdsCounts(uid) {
+  if(!uid) return;
   const today = getTodayString();
   try {
     const doc = await db.collection('users').doc(uid).collection('daily_ads').doc(today).get();
@@ -3617,7 +3661,12 @@ async function watchSingleAd(zone) {
     return;
   }
 
-  triggerMonetagAd();
+  // Ad 1 -> ADSTERRA_ZONE1_LINK | Ad 2 -> ADSTERRA_ZONE2_LINK
+  if(zone === 1) {
+    openDirectAdLink(ADSTERRA_ZONE1_LINK);
+  } else {
+    openDirectAdLink(ADSTERRA_ZONE2_LINK);
+  }
 
   const reward = zone === 1 ? (appSettings.adOneReward || 0.50) : (appSettings.adTwoReward || 0.60);
   const today = getTodayString();
@@ -3902,6 +3951,55 @@ function setAvatars(photoUrl, name) {
   });
 }
 
+// ============ BENGALI TIME FORMATTER (FOR 24H VISITING JOB RESET) ============
+function toBanglaDigits(input) {
+  const bn = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  return String(input).replace(/\d/g, d => bn[d]);
+}
+
+function formatBanglaResetClock(ms) {
+  const d = new Date(ms);
+  const h = d.getHours();
+  const m = d.getMinutes();
+  let period = 'রাত';
+  if(h >= 4 && h < 6) period = 'ভোর';
+  else if(h >= 6 && h < 12) period = 'সকাল';
+  else if(h >= 12 && h < 15) period = 'দুপুর';
+  else if(h >= 15 && h < 18) period = 'বিকাল';
+  else if(h >= 18 && h < 20) period = 'সন্ধ্যা';
+  const h12 = h % 12 || 12;
+  const minStr = String(m).padStart(2, '0');
+  const timeText = `${period} ${toBanglaDigits(h12)}:${toBanglaDigits(minStr)} টায়`;
+  const speechText = m === 0
+    ? `${period} ${toBanglaDigits(h12)} টায়`
+    : `${period} ${toBanglaDigits(h12)} টা ${toBanglaDigits(m)} মিনিটে`;
+  return { timeText, speechText };
+}
+
+function formatVisitRemainingTimer(ms) {
+  if(ms <= 0) return '00:00:00';
+  const totalSec = Math.floor(ms / 1000);
+  const hrs = Math.floor(totalSec / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  return `${String(hrs).padStart(2,'0')}h ${String(mins).padStart(2,'0')}m ${String(secs).padStart(2,'0')}s`;
+}
+
+function pruneExpiredVisits() {
+  const now = Date.now();
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  let changed = false;
+  Array.from(state.visitCompleted).forEach(idStr => {
+    const cMs = state.visitCompletedTimes[idStr] || 0;
+    if(cMs && (now - cMs) >= DAY_MS) {
+      state.visitCompleted.delete(idStr);
+      delete state.visitCompletedTimes[idStr];
+      changed = true;
+    }
+  });
+  return changed;
+}
+
 // ============ PAGE NAVIGATION ============
 const pageMap = {
   home: 'nav-home', aiHelp: 'nav-aiHelp', reselling: 'nav-reselling', wallet: 'nav-wallet', team: 'nav-team', profile: 'nav-profile',
@@ -3919,6 +4017,19 @@ function announcePageVoice(id) {
       speakBangla('স্বাগতম আমাদের অয়েল মাইনিং প্যাকেজ পেজের ভেতরে।');
     }
     return;
+  }
+
+  if(id === 'visitingJob') {
+    pruneExpiredVisits();
+    const jobs = state.visitTasks.length ? state.visitTasks : [];
+    const availableJobs = jobs.filter(j => !state.visitCompleted.has(String(j.id)));
+    if(jobs.length > 0 && availableJobs.length === 0) {
+      const times = jobs.map(j => state.visitCompletedTimes[String(j.id)] || Date.now());
+      const resetMs = Math.max(...times) + 24 * 60 * 60 * 1000;
+      const clockInfo = formatBanglaResetClock(resetMs);
+      speakBangla(`আজকের জন্য আপনার ভিজিটিং জব শেষ হয়েছে। আগামীকাল ঠিক ${clockInfo.speechText} আবার চলে আসবেন, তখন কাজগুলো আবার রিসেট হয়ে যাবে।`);
+      return;
+    }
   }
 
   if(id === 'gmailSell') {
@@ -4302,13 +4413,13 @@ function renderResellHistory() {
   }).join('');
 }
 
-// ============ CODING MARKETPLACE ============
+// ============ CODING MARKETPLACE (SHOW ALL ADMIN & PUBLISHED ITEMS) ============
 function getCodingImages(item) {
   if(Array.isArray(item.images) && item.images.length) return item.images;
   if(Array.isArray(item.screenshots) && item.screenshots.length) return item.screenshots;
   const single = item.image || item.img || item.photo || item.thumbnail;
   if(single) return [single];
-  return [makeSvgImg(item.title || 'Coding Script', 'Source Code', '#1e3a8a', '#2563eb')];
+  return [makeSvgImg(item.title || item.name || 'Coding Script', 'Source Code', '#1e3a8a', '#2563eb')];
 }
 
 function getCodingSource(item) {
@@ -4343,17 +4454,33 @@ function loadCodingMarketplaceFromFirestore(uid) {
   db.collection('coding_products').onSnapshot(snap => {
     const allItems = snap.docs.map(doc => {
       const d = doc.data();
-      const t = d.createdAt ? (d.createdAt.toDate ? d.createdAt.toDate() : new Date(d.createdAt)) : new Date();
-      return { id: doc.id, ...d, rawTime: t.getTime(), date: t.toLocaleDateString('en-GB') };
+      let tMs = Date.now();
+      try {
+        if(d.createdAt && typeof d.createdAt.toDate === 'function') tMs = d.createdAt.toDate().getTime();
+        else if(d.createdAt) tMs = new Date(d.createdAt).getTime() || Date.now();
+      } catch(e) {}
+      return {
+        id: doc.id,
+        ...d,
+        title: d.title || d.name || 'Coding Script',
+        price: Number(d.price ?? d.amount ?? 0),
+        rawTime: tMs,
+        date: new Date(tMs).toLocaleDateString('en-GB')
+      };
     }).sort((a, b) => b.rawTime - a.rawTime);
 
-    const approvedItems = allItems.filter(item => !item.status || item.status === 'approved');
+    const approvedItems = allItems.filter(item => {
+      const st = String(item.status || '').toLowerCase().trim();
+      return !st || st === 'approved' || st === 'active' || st === 'published';
+    });
+
     state.codingProducts = approvedItems.length ? approvedItems : defaultCodingProducts;
     state.myPublishedCoding = allItems.filter(item => item.sellerUid === uid);
 
     renderCodingMarketplace();
     renderPurchasedCoding();
-  }, () => {
+  }, err => {
+    console.error('Coding fetch error:', err);
     state.codingProducts = defaultCodingProducts;
     renderCodingMarketplace();
   });
@@ -4364,19 +4491,23 @@ function renderCodingMarketplace() {
   if(!grid) return;
   const list = state.codingProducts.length ? state.codingProducts : defaultCodingProducts;
 
+  const badge = document.getElementById('cdTotalCountBadge');
+  if(badge) badge.textContent = `মোট: ${toBanglaDigits(list.length)}টি`;
+
   grid.innerHTML = list.map(item => {
     const imgs = getCodingImages(item);
-    const price = Number(item.price || 0);
+    const price = Number(item.price ?? item.amount ?? 0);
+    const title = item.title || item.name || 'Coding Script';
 
     return `
       <div class="resell-card" onclick="openCodingBuyModal('${item.id}')" style="cursor:pointer">
         <div>
           <div class="resell-thumb">
-            <img src="${imgs[0]}" alt="${item.title || 'Coding'}">
+            <img src="${imgs[0]}" alt="${title}">
             <span class="resell-profit-tag" style="background:var(--primary)">৳${price}</span>
             <span class="img-count-tag"><i class="fas fa-images"></i> ${imgs.length}</span>
           </div>
-          <div style="font-size:13px;font-weight:700;color:var(--text);margin:2px 0 4px;line-height:1.3">${item.title}</div>
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin:2px 0 4px;line-height:1.3">${title}</div>
           <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
             ${item.description || 'Live Demo + Full Source Code'}
           </div>
@@ -4400,13 +4531,14 @@ function openCodingBuyModal(prodId) {
     cdGalleryIdx = 0;
     renderCodingGallery();
 
-    const price = Number(prod.price || 0);
-    document.getElementById('cdBuyModalTitle').textContent = prod.title || 'Coding Project';
+    const title = prod.title || prod.name || 'Coding Project';
+    const price = Number(prod.price ?? prod.amount ?? 0);
+    document.getElementById('cdBuyModalTitle').textContent = title;
     document.getElementById('cdBuyModalPrice').textContent = '৳ ' + price;
     document.getElementById('cdBuyBtnPriceTxt').textContent = '৳' + price;
     document.getElementById('cdBuyModalDesc').textContent = prod.description || 'লাইভ ডেমো দেখে অর্ডার করুন, অ্যাপ্রুভ হলেই আমার ফাইল সেকশনে সম্পূর্ণ কোডিং পেয়ে যাবেন।';
 
-    const slug = (prod.title || 'project').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 24);
+    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 24);
     const demoUrl = prod.demoUrl || `https://demo.primetask.app/live/${slug}`;
     const demoTxtEl = document.getElementById('cdAutoDemoUrlText');
     if(demoTxtEl) demoTxtEl.textContent = demoUrl;
@@ -4425,7 +4557,7 @@ function openCodingBuyModal(prodId) {
 
 function buildRunnableDemoHtml(prod) {
   const rawCode = getCodingSource(prod).trim();
-  const title = prod.title || 'Live Demo';
+  const title = prod.title || prod.name || 'Live Demo';
   const desc = prod.description || 'Complete Verified Source Code';
 
   if(!rawCode) {
@@ -4443,7 +4575,6 @@ function buildRunnableDemoHtml(prod) {
     return htmlDoc;
   }
 
-  // Plain JS/CSS/Text preview fallback
   const escaped = rawCode.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>body{font-family:Poppins,sans-serif;background:#0f172a;color:#e2e8f0;padding:18px;margin:0}h3{color:#60a5fa;margin-top:0}pre{background:#1e293b;padding:14px;border-radius:12px;overflow:auto;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-word;border:1px solid #334155}</style></head><body><h3>${title} — Live Script Preview</h3><p style="font-size:12px;color:#94a3b8">${desc}</p><pre>${escaped}</pre></body></html>`;
 }
@@ -5373,7 +5504,7 @@ function loadUserJobProofs(uid) {
         const data = d.data();
         const t = data.createdAt ? (data.createdAt.toDate ? data.createdAt.toDate().getTime() : new Date(data.createdAt).getTime()) : 0;
         return { id: d.id, ...data, rawTime: t };
-      }).sort((a, b) => a.rawTime - b.rawTime); // oldest to newest so latest overwrites
+      }).sort((a, b) => a.rawTime - b.rawTime);
 
       const map = {};
       const approvedList = [];
@@ -5412,8 +5543,29 @@ async function loadCompletedTasks(uid) {
   } catch(e) {}
 }
 
-// ============ VISITING JOBS (ONCE ONLY + APPROVE REMOVES & GOES TO HISTORY + REJECT RESTORES) ============
+// ============ VISITING JOBS (24-HOUR AUTO RESET + FULL-PAGE COUNTDOWN & VOICE) ============
+function startVisitCountdownTicker() {
+  if(visitCountdownTicker) clearInterval(visitCountdownTicker);
+  visitCountdownTicker = setInterval(() => {
+    if(pruneExpiredVisits()) {
+      renderVisitingJobs();
+      return;
+    }
+    const timerEl = document.getElementById('visitResetLiveTimer');
+    if(timerEl && timerEl.dataset.resetMs) {
+      const target = Number(timerEl.dataset.resetMs);
+      const rem = Math.max(0, target - Date.now());
+      timerEl.textContent = formatVisitRemainingTimer(rem);
+      if(rem <= 0) {
+        pruneExpiredVisits();
+        renderVisitingJobs();
+      }
+    }
+  }, 1000);
+}
+
 function renderVisitingJobs() {
+  pruneExpiredVisits();
   const el = document.getElementById('visitingJobList');
   if(!el) return;
   const jobs = state.visitTasks.length ? state.visitTasks : [];
@@ -5426,8 +5578,35 @@ function renderVisitingJobs() {
   const countEl = document.getElementById('visitCompleted');
   if(countEl) countEl.textContent = state.visitCompleted.size;
 
+  if(!jobs.length) {
+    el.innerHTML = '<div class="empty-state"><i class="fas fa-globe"></i><p>এই মুহূর্তে কোনো Visiting Job নেই</p></div>';
+    return;
+  }
+
   if(!availableJobs.length) {
-    el.innerHTML = '<div class="empty-state"><i class="fas fa-globe"></i><p>এই মুহূর্তে আর কোনো নতুন Visiting Job নেই</p></div>';
+    const times = jobs.map(j => state.visitCompletedTimes[String(j.id)] || Date.now());
+    const resetAtMs = Math.max(...times) + 24 * 60 * 60 * 1000;
+    const earliestResetMs = Math.min(...times) + 24 * 60 * 60 * 1000;
+    const remMs = Math.max(0, earliestResetMs - Date.now());
+    const clockInfo = formatBanglaResetClock(resetAtMs);
+
+    el.innerHTML = `
+      <div class="visit-done-fullcard">
+        <div style="width:68px;height:68px;margin:0 auto 12px;border-radius:50%;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.45);display:flex;align-items:center;justify-content:center;font-size:30px">
+          <i class="fas fa-clock"></i>
+        </div>
+        <h3 style="font-size:20px;font-weight:800;margin-bottom:4px">আজকের জন্য ভিজিটিং জব শেষ!</h3>
+        <div style="font-size:12px;opacity:0.9">পরবর্তী রিসেট হতে বাকি সময়:</div>
+        <div class="visit-timer-pill" id="visitResetLiveTimer" data-reset-ms="${earliestResetMs}">
+          ${formatVisitRemainingTimer(remMs)}
+        </div>
+        <div class="visit-reset-info-box">
+          <i class="fas fa-calendar-check" style="margin-right:5px;color:#fde68a"></i>
+          আগামীকাল ঠিক <strong>${clockInfo.timeText}</strong> আবার চলে আসবেন, তখন কাজগুলো আবার রিসেট হয়ে যাবে!
+        </div>
+      </div>
+    `;
+    startVisitCountdownTicker();
     return;
   }
 
@@ -5454,8 +5633,9 @@ async function startVisit(id, reward, title, link, waitSec, ev) {
   const user = auth.currentUser;
   const idStr = String(id);
   if(!user) return;
+  pruneExpiredVisits();
   if(state.visitCompleted.has(idStr) || visitingInFlight.has(idStr)) {
-    showToast('এই ভিজিটিং জবটি একবারের বেশি করা যাবে না!', 'error');
+    showToast('এই ভিজিটিং জবটি ২৪ ঘণ্টায় একবারই করা যাবে!', 'error');
     return;
   }
   if(state.user.status === 'inactive') {
@@ -5490,13 +5670,24 @@ async function completeVisitJob(idStr, reward, title) {
     visitingInFlight.delete(idStr);
     return;
   }
+  const nowMs = Date.now();
   state.selfAction = true; 
   state.visitCompleted.add(idStr);
+  state.visitCompletedTimes[idStr] = nowMs;
   visitingInFlight.delete(idStr);
   state.balance.main += reward;
   updateBalanceUI();
   renderVisitingJobs();
   showToast(`ভিজিটিং সম্পন্ন! +৳${reward} যোগ হয়েছে এবং হিস্ট্রিতে জমা হয়েছে!`, 'success');
+
+  // সবগুলো ভিজিটিং জব শেষ হলে আগামীকালের ঠিক সময়টি ভয়েসে বলে দেবে
+  const jobs = state.visitTasks.length ? state.visitTasks : [];
+  const remaining = jobs.filter(j => !state.visitCompleted.has(String(j.id)));
+  if(jobs.length > 0 && remaining.length === 0) {
+    const resetAtMs = nowMs + 24 * 60 * 60 * 1000;
+    const clockInfo = formatBanglaResetClock(resetAtMs);
+    speakBangla(`আজকের জন্য আপনার ভিজিটিং জবের কাজ শেষ হয়েছে। আগামীকাল ঠিক ${clockInfo.speechText} আবার চলে আসবেন, তখন কাজগুলো আবার রিসেট হয়ে যাবে।`);
+  }
 
   try {
     await db.collection('users').doc(user.uid).update({
@@ -5508,6 +5699,7 @@ async function completeVisitJob(idStr, reward, title) {
     });
     await db.collection('users').doc(user.uid).collection('visitedTasks').doc(idStr).set({
       title, reward, status: 'approved',
+      completedAtMs: nowMs,
       completedAt: firebase.firestore.FieldValue.serverTimestamp(),
     });
   } catch(e) {}
@@ -5517,10 +5709,23 @@ async function loadVisitedTasks(uid) {
   try {
     db.collection('users').doc(uid).collection('visitedTasks').onSnapshot(snap => {
       state.visitCompleted.clear();
+      state.visitCompletedTimes = {};
+      const now = Date.now();
+      const DAY_MS = 24 * 60 * 60 * 1000;
+
       snap.docs.forEach(d => {
-        const data = d.data();
-        if(!data || data.status !== 'rejected') {
-          state.visitCompleted.add(String(d.id));
+        const data = d.data() || {};
+        if(data.status === 'rejected') return;
+
+        let cMs = Number(data.completedAtMs || 0);
+        if(!cMs && data.completedAt) {
+          cMs = typeof data.completedAt.toDate === 'function' ? data.completedAt.toDate().getTime() : new Date(data.completedAt).getTime();
+        }
+
+        if(!cMs || (now - cMs) < DAY_MS) {
+          const idStr = String(d.id);
+          state.visitCompleted.add(idStr);
+          state.visitCompletedTimes[idStr] = cMs || now;
         }
       });
       renderVisitingJobs();
@@ -5804,7 +6009,7 @@ function renderTransactions() {
   `).join('');
 }
 
-// ============ JOB HISTORY (MERGED TRANSACTIONS + APPROVED JOB PROOFS) ============
+// ============ JOB HISTORY ============
 function loadJobHistory(uid) {
   db.collection('users').doc(uid).collection('transactions')
     .onSnapshot(snap => {
