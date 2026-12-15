@@ -607,7 +607,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 }
 .task-time { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
 
-/* ===== VISITING JOB 24H FULL-PAGE LOCK CARD ===== */
+/* ===== VISITING JOB & WITHDRAW 24H FULL-PAGE LOCK CARD ===== */
 .visit-done-fullcard {
   margin: 0 16px 20px;
   background: linear-gradient(160deg, #1e3a8a 0%, #2563eb 55%, #38bdf8 100%);
@@ -1223,94 +1223,115 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
     <div class="act-header">
       <div class="act-icon"><i class="fas fa-shield-alt"></i></div>
       <div class="act-title">অ্যাকাউন্ট একটিভ করুন</div>
-      <p class="act-subtitle">প্রতিদিন ইনকাম করার জন্য <strong id="act-charge-amount" style="color:var(--primary)">৳১০০</strong> দিয়ে অ্যাকাউন্ট একটিভ করুন।</p>
+      <p class="act-subtitle">প্রতিদিন ইনকাম করার জন্য <strong id="act-charge-amount" style="color:var(--primary)">...</strong> দিয়ে অ্যাকাউন্ট একটিভ করুন।</p>
     </div>
 
-    <div style="background:var(--primary-soft);border:1.5px solid var(--primary-border);border-radius:14px;padding:14px;margin-bottom:14px">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-        <div style="width:32px;height:32px;background:var(--primary);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px"><i class="fas fa-wallet"></i></div>
-        <div style="font-size:13px;font-weight:700">প্রধান ব্যালেন্স দিয়ে একটিভ করুন</div>
+    <!-- ১ বার রিকোয়েস্ট পাঠালে লক অবস্থা দেখাবে -->
+    <div id="actPendingLockBox" style="display:none;background:linear-gradient(135deg,#eff6ff,#dbeafe);border:2px solid #93c5fd;border-radius:16px;padding:22px 16px;text-align:center;margin-bottom:14px">
+      <div style="width:62px;height:62px;background:#2563eb;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 12px;box-shadow:0 6px 18px rgba(37,99,235,0.3)">
+        <i class="fas fa-hourglass-half"></i>
       </div>
-      <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px">বর্তমান ব্যালেন্স: <strong id="actMainBal" style="color:var(--text)">৳0.00</strong> &nbsp;|&nbsp; প্রয়োজন: <strong id="act-bal-required" style="color:var(--primary)">৳১০০</strong></div>
-      <button class="btn btn-primary" style="width:100%;padding:10px;font-size:12.5px" onclick="activateWithBalance()">
-        <i class="fas fa-check-circle"></i> ব্যালেন্স থেকে কেটে একটিভ করুন
+      <h3 style="font-size:16px;font-weight:800;color:#1e3a8a;margin-bottom:6px">রিকোয়েস্ট লক করা হয়েছে!</h3>
+      <p style="font-size:13px;color:#1e40af;font-weight:600;line-height:1.6">
+        আপনার অ্যাকাউন্ট একটিভ রিকোয়েস্ট ইতিমধ্যে পাঠানো হয়েছে।<br>
+        <strong>২ থেকে ৩ ঘণ্টার মধ্যে</strong> আপনার অ্যাকাউন্টটি একটিভ করে দেওয়া হবে।
+      </p>
+      <button class="btn btn-primary" style="margin-top:14px" onclick="document.getElementById('activationPage').style.display='none'; showPage('home', true);">
+        <i class="fas fa-home"></i> মূল পেজে ফিরে যান
       </button>
     </div>
 
-    <div style="display:flex;align-items:center;gap:10px;margin:6px 0 14px">
-      <div style="flex:1;height:1px;background:var(--border)"></div>
-      <span style="font-size:11px;font-weight:700;color:var(--text-muted);background:#fff;padding:2px 10px;border-radius:20px;border:1px solid var(--border)">অথবা ডিপোজিট করুন</span>
-      <div style="flex:1;height:1px;background:var(--border)"></div>
+    <div id="actFormArea">
+      <div style="background:var(--primary-soft);border:1.5px solid var(--primary-border);border-radius:14px;padding:14px;margin-bottom:14px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <div style="width:32px;height:32px;background:var(--primary);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px"><i class="fas fa-wallet"></i></div>
+          <div style="font-size:13px;font-weight:700">প্রধান ব্যালেন্স দিয়ে একটিভ করুন</div>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px">বর্তমান ব্যালেন্স: <strong id="actMainBal" style="color:var(--text)">৳0.00</strong> &nbsp;|&nbsp; প্রয়োজন: <strong id="act-bal-required" style="color:var(--primary)">...</strong></div>
+        <button class="btn btn-primary" style="width:100%;padding:10px;font-size:12.5px" onclick="activateWithBalance()">
+          <i class="fas fa-check-circle"></i> ব্যালেন্স থেকে কেটে একটিভ করুন
+        </button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;margin:6px 0 14px">
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+        <span style="font-size:11px;font-weight:700;color:var(--text-muted);background:#fff;padding:2px 10px;border-radius:20px;border:1px solid var(--border)">অথবা ডিপোজিট করুন</span>
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+      </div>
+
+      <div style="background:#f8fafc;border:1.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+          <div style="width:32px;height:32px;background:var(--primary);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px"><i class="fas fa-university"></i></div>
+          <div>
+            <div style="font-size:13px;font-weight:700">বিকাশ, নগদ বা বাইনান্স দিয়ে ডিপোজিট করুন</div>
+            <div style="font-size:11px;color:var(--text-muted)">নিচের যেকোনো একাউন্টে পেমেন্ট সম্পন্ন করুন</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+          <div id="card-bkash" style="background:#fff;border:1.5px solid #fbcfe8;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="brand-logo-box bkash-bg" style="width:38px;height:34px" data-brand="bkash"></div>
+              <div>
+                <div style="font-size:10px;font-weight:700;color:#e2136e;text-transform:uppercase;letter-spacing:0.5px">bKash Personal (Send Money)</div>
+                <div id="actBkash" style="font-size:15px;font-weight:700;color:#0f172a;font-family:'Rajdhani',sans-serif;letter-spacing:0.5px">01739323742</div>
+              </div>
+            </div>
+            <button onclick="copyNum('actBkash','bKash Number')" class="btn btn-primary btn-sm-premium" style="background:#e2136e"><i class="fas fa-copy"></i> কপি</button>
+          </div>
+
+          <div id="card-nagad" style="background:#fff;border:1.5px solid #fed7aa;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="brand-logo-box nagad-bg" style="width:38px;height:34px" data-brand="nagad"></div>
+              <div>
+                <div style="font-size:10px;font-weight:700;color:#ea580c;text-transform:uppercase;letter-spacing:0.5px">Nagad Personal (Send Money)</div>
+                <div id="actNagad" style="font-size:15px;font-weight:700;color:#0f172a;font-family:'Rajdhani',sans-serif;letter-spacing:0.5px">01739323742</div>
+              </div>
+            </div>
+            <button onclick="copyNum('actNagad','Nagad Number')" class="btn btn-primary btn-sm-premium" style="background:#f97316"><i class="fas fa-copy"></i> কপি</button>
+          </div>
+
+          <div id="card-binance" style="background:#fff;border:1.5px solid #fde68a;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="brand-logo-box binance-bg" style="width:38px;height:34px" data-brand="binance"></div>
+              <div>
+                <div style="font-size:10px;font-weight:700;color:#b45309;text-transform:uppercase;letter-spacing:0.5px">Binance Pay ID</div>
+                <div id="actBinance" style="font-size:15px;font-weight:700;color:#0f172a;font-family:'Rajdhani',sans-serif;letter-spacing:0.5px">লোড হচ্ছে...</div>
+              </div>
+            </div>
+            <button onclick="copyNum('actBinance','Binance Pay ID')" class="btn btn-primary btn-sm-premium" style="background:#ca8a04"><i class="fas fa-copy"></i> কপি</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:10px">
+          <label class="form-label" style="font-size:10px">পেমেন্ট মেথড সিলেক্ট করুন</label>
+          <select class="form-control" id="actMethod" style="padding:10px;font-size:13px" onchange="onActMethodChange()">
+            <option value="">-- মেথড সিলেক্ট করুন --</option>
+            <option value="bkash">bKash (বিকাশ)</option>
+            <option value="nagad">Nagad (নগদ)</option>
+            <option value="binance">Binance Pay ID</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom:10px">
+          <label class="form-label" style="font-size:10px" id="actSenderLabel">সেন্ডার বিকাশ / নগদ নম্বর / বাইনান্স আইডি</label>
+          <input type="text" class="form-control" id="actSender" placeholder="আপনার নম্বর বা বাইনান্স পে আইডি দিন" style="padding:10px;font-size:13px">
+        </div>
+
+        <div class="form-group" style="margin-bottom:12px">
+          <label class="form-label" style="font-size:10px" id="actTrxLabel">ট্রানজেকশন আইডি (TrxID / Order ID)</label>
+          <input type="text" class="form-control" id="actTrx" placeholder="ট্রানজেকশন আইডি বা অর্ডার আইডি দিন" style="padding:10px;font-size:13px">
+        </div>
+
+        <button class="btn btn-success" id="btnSubmitActivationReq" style="width:100%;padding:11px;font-size:12.5px" onclick="submitActivationRequest()">
+          <i class="fas fa-paper-plane"></i> রিকোয়েস্ট পাঠান
+        </button>
+      </div>
     </div>
 
-    <div style="background:#f8fafc;border:1.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
-        <div style="width:32px;height:32px;background:var(--primary);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px"><i class="fas fa-university"></i></div>
-        <div>
-          <div style="font-size:13px;font-weight:700">বিকাশ, নগদ বা বাইনান্স দিয়ে ডিপোজিট করুন</div>
-          <div style="font-size:11px;color:var(--text-muted)">নিচের যেকোনো একাউন্টে পেমেন্ট সম্পন্ন করুন</div>
-        </div>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
-        <div id="card-bkash" style="background:#fff;border:1.5px solid #fbcfe8;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between">
-          <div style="display:flex;align-items:center;gap:10px">
-            <div class="brand-logo-box bkash-bg" style="width:38px;height:34px" data-brand="bkash"></div>
-            <div>
-              <div style="font-size:10px;font-weight:700;color:#e2136e;text-transform:uppercase;letter-spacing:0.5px">bKash Personal (Send Money)</div>
-              <div id="actBkash" style="font-size:15px;font-weight:700;color:#0f172a;font-family:'Rajdhani',sans-serif;letter-spacing:0.5px">01739323742</div>
-            </div>
-          </div>
-          <button onclick="copyNum('actBkash','bKash Number')" class="btn btn-primary btn-sm-premium" style="background:#e2136e"><i class="fas fa-copy"></i> কপি</button>
-        </div>
-
-        <div id="card-nagad" style="background:#fff;border:1.5px solid #fed7aa;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between">
-          <div style="display:flex;align-items:center;gap:10px">
-            <div class="brand-logo-box nagad-bg" style="width:38px;height:34px" data-brand="nagad"></div>
-            <div>
-              <div style="font-size:10px;font-weight:700;color:#ea580c;text-transform:uppercase;letter-spacing:0.5px">Nagad Personal (Send Money)</div>
-              <div id="actNagad" style="font-size:15px;font-weight:700;color:#0f172a;font-family:'Rajdhani',sans-serif;letter-spacing:0.5px">01739323742</div>
-            </div>
-          </div>
-          <button onclick="copyNum('actNagad','Nagad Number')" class="btn btn-primary btn-sm-premium" style="background:#f97316"><i class="fas fa-copy"></i> কপি</button>
-        </div>
-
-        <div id="card-binance" style="background:#fff;border:1.5px solid #fde68a;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between">
-          <div style="display:flex;align-items:center;gap:10px">
-            <div class="brand-logo-box binance-bg" style="width:38px;height:34px" data-brand="binance"></div>
-            <div>
-              <div style="font-size:10px;font-weight:700;color:#b45309;text-transform:uppercase;letter-spacing:0.5px">Binance Pay ID</div>
-              <div id="actBinance" style="font-size:15px;font-weight:700;color:#0f172a;font-family:'Rajdhani',sans-serif;letter-spacing:0.5px">লোড হচ্ছে...</div>
-            </div>
-          </div>
-          <button onclick="copyNum('actBinance','Binance Pay ID')" class="btn btn-primary btn-sm-premium" style="background:#ca8a04"><i class="fas fa-copy"></i> কপি</button>
-        </div>
-      </div>
-
-      <div class="form-group" style="margin-bottom:10px">
-        <label class="form-label" style="font-size:10px">পেমেন্ট মেথড সিলেক্ট করুন</label>
-        <select class="form-control" id="actMethod" style="padding:10px;font-size:13px" onchange="onActMethodChange()">
-          <option value="">-- মেথড সিলেক্ট করুন --</option>
-          <option value="bkash">bKash (বিকাশ)</option>
-          <option value="nagad">Nagad (নগদ)</option>
-          <option value="binance">Binance Pay ID</option>
-        </select>
-      </div>
-
-      <div class="form-group" style="margin-bottom:10px">
-        <label class="form-label" style="font-size:10px" id="actSenderLabel">সেন্ডার বিকাশ / নগদ নম্বর / বাইনান্স আইডি</label>
-        <input type="text" class="form-control" id="actSender" placeholder="আপনার নম্বর বা বাইনান্স পে আইডি দিন" style="padding:10px;font-size:13px">
-      </div>
-
-      <div class="form-group" style="margin-bottom:12px">
-        <label class="form-label" style="font-size:10px" id="actTrxLabel">ট্রানজেকশন আইডি (TrxID / Order ID)</label>
-        <input type="text" class="form-control" id="actTrx" placeholder="ট্রানজেকশন আইডি বা অর্ডার আইডি দিন" style="padding:10px;font-size:13px">
-      </div>
-
-      <button class="btn btn-success" style="width:100%;padding:11px;font-size:12.5px" onclick="submitActivationRequest()">
-        <i class="fas fa-paper-plane"></i> রিকোয়েস্ট পাঠান
-      </button>
-    </div>
+    <button class="btn btn-outline" style="width:100%;border-radius:12px;padding:10px;font-size:12px;margin-bottom:8px" onclick="document.getElementById('activationPage').style.display='none'">
+      <i class="fas fa-arrow-left"></i> ড্যাশবোর্ডে ফিরে যান
+    </button>
 
     <button class="btn btn-outline" style="width:100%;border-radius:12px;padding:10px;font-size:12px" onclick="logout()">
       <i class="fas fa-sign-out-alt"></i> লগআউট করুন
@@ -1328,11 +1349,29 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
     <div id="warningModalText" style="background: #fff5f5; border: 1.5px solid #fecaca; border-radius: 12px; padding: 14px; font-size: 13px; color: #991b1b; font-weight: 600; line-height: 1.6; margin-bottom: 18px;">
       আপনার অ্যাকাউন্টটি এখনো একটিভ করা হয়নি! অ্যাকাউন্ট একটিভ না থাকলে কাজ বা উত্তোলনের রিকোয়েস্ট অ্যাডমিন প্যানেলে যাবে না।
     </div>
-    <button class="btn btn-primary" style="background: linear-gradient(135deg, #ef4444, #dc2626); margin-bottom: 10px; box-shadow: 0 4px 15px rgba(239,68,68,0.3);" onclick="closeModal('inactiveWarningModal'); document.getElementById('activationPage').style.display='flex';">
+    <button class="btn btn-primary" style="background: linear-gradient(135deg, #ef4444, #dc2626); margin-bottom: 10px; box-shadow: 0 4px 15px rgba(239,68,68,0.3);" onclick="closeModal('inactiveWarningModal'); openActivationPage();">
       <i class="fas fa-shield-alt"></i> এখনই অ্যাকাউন্ট একটিভ করুন
     </button>
     <button class="btn btn-outline" style="border-color: #cbd5e1; color: var(--text-muted);" onclick="closeModal('inactiveWarningModal')">
       পরে করব
+    </button>
+  </div>
+</div>
+
+<!-- ==================== WITHDRAW RULE / REFERRAL / VIP MODAL ==================== -->
+<div class="modal-overlay" id="withdrawRuleModal">
+  <div class="modal" style="text-align: center; border-radius: 22px 22px 0 0;">
+    <div id="wdRuleModalIcon" style="width: 68px; height: 68px; background: #eff6ff; color: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 14px; border: 3px solid #bfdbfe;">
+      <i class="fas fa-info-circle"></i>
+    </div>
+    <h3 id="wdRuleModalTitle" style="font-size: 18px; font-weight: 800; color: #1e3a8a; margin-bottom: 8px;">উত্তোলন নির্দেশনা</h3>
+    <div id="wdRuleModalBody" style="background: #f8fafc; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 14px; font-size: 13px; color: #0f172a; font-weight: 600; line-height: 1.65; margin-bottom: 16px;">
+    </div>
+    <button id="wdRuleModalActionBtn" class="btn btn-primary" style="margin-bottom: 8px;" onclick="closeModal('withdrawRuleModal')">
+      ঠিক আছে
+    </button>
+    <button class="btn btn-outline" style="border-color: #cbd5e1; color: var(--text-muted);" onclick="closeModal('withdrawRuleModal')">
+      বন্ধ করুন
     </button>
   </div>
 </div>
@@ -1554,16 +1593,16 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
     <div class="notice-text" id="noticeText">Daily job tasks updated! Complete all tasks to earn rewards. Welcome to PRIME TASK platform!</div>
   </div>
 
-  <!-- ACTIVATION BANNER -->
+  <!-- ACTIVATION BANNER (DYNAMIC FROM ADMIN PANEL) -->
   <div id="activationBanner" style="display:none;margin:0 16px 14px;background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:16px;padding:16px;box-shadow:0 6px 20px rgba(37,99,235,0.28)">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
       <div style="width:40px;height:40px;background:rgba(255,255,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff"><i class="fas fa-lock"></i></div>
       <div>
-        <div style="color:#fff;font-weight:700;font-size:14px">অ্যাকাউন্ট একটিভ করুন</div>
-        <div style="color:rgba(255,255,255,0.85);font-size:11px">মাত্র ৳১০০ দিয়ে সব ফিচার আনলক করুন</div>
+        <div style="color:#fff;font-weight:700;font-size:14px" id="bannerActTitle">অ্যাকাউন্ট একটিভ করুন</div>
+        <div style="color:rgba(255,255,255,0.88);font-size:11px" id="bannerActSubtitle">মাত্র <strong id="bannerActCharge">...</strong> দিয়ে সব ফিচার আনলক করুন</div>
       </div>
     </div>
-    <button onclick="document.getElementById('activationPage').style.display='flex'" class="btn" style="background:#fff;color:var(--primary);padding:11px;font-weight:700;font-size:13px">
+    <button id="bannerActBtn" onclick="openActivationPage()" class="btn" style="background:#fff;color:var(--primary);padding:11px;font-weight:700;font-size:13px">
       <i class="fas fa-unlock-alt"></i> এখনই একটিভ করুন <i class="fas fa-arrow-right"></i>
     </button>
   </div>
@@ -2063,7 +2102,11 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 <!-- ==================== WITHDRAW PAGE ==================== -->
 <div class="page theme-bkash" id="page-withdraw">
   <div class="page-header"><h2><i class="fas fa-money-bill-wave ph-icon"></i> Withdraw Funds</h2></div>
-  <div style="padding:0 16px 16px">
+
+  <!-- 24-HOUR LOCK CARD (ONCE WITHDRAWN TODAY) -->
+  <div id="withdraw24hLockCard" style="display:none"></div>
+
+  <div id="withdrawFormWrap" style="padding:0 16px 16px">
     <div class="balance-tabs">
       <div class="balance-tab active" onclick="selectBalanceTab(this,'main')">
         <div class="tab-label">Main Balance</div>
@@ -2363,7 +2406,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
     <i class="fas fa-lock"></i>
     <h3>সার্ভিসটি বর্তমানে লক করা আছে!</h3>
     <p>ফেসবুক আইডি বিক্রি করে আয় করতে হলে আপনার অ্যাকাউন্টটি <strong>Active</strong> করতে হবে।</p>
-    <button class="btn btn-primary" style="max-width:260px;margin:0 auto" onclick="document.getElementById('activationPage').style.display='flex'">
+    <button class="btn btn-primary" style="max-width:260px;margin:0 auto" onclick="openActivationPage()">
       <i class="fas fa-shield-alt"></i> একাউন্ট একটিভ করুন
     </button>
   </div>
@@ -2461,7 +2504,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
     <i class="fas fa-lock"></i>
     <h3>সার্ভিসটি বর্তমানে লক করা আছে!</h3>
     <p>ইনস্টাগ্রাম আইডি সেল করতে হলে আপনার অ্যাকাউন্টটি <strong>Active</strong> করতে হবে।</p>
-    <button class="btn btn-primary" style="max-width:260px;margin:0 auto" onclick="document.getElementById('activationPage').style.display='flex'">
+    <button class="btn btn-primary" style="max-width:260px;margin:0 auto" onclick="openActivationPage()">
       <i class="fas fa-shield-alt"></i> একাউন্ট একটিভ করুন
     </button>
   </div>
@@ -2517,7 +2560,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
       </div>
       <div>
         <div style="font-size:16px;font-weight:700">2-Level Referral Commission</div>
-        <div style="font-size:11.5px;opacity:0.9">বন্ধুদের ইনভাইট করে অ্যাকাউন্ট একটিভ করালেই সাথে সাথে কমিশন!</div>
+        <div style="font-size:11.5px;opacity:0.9">বন্ধুদের ইনভাইট করে বোনাস ও লাইফটাইম কমিশন আয় করুন!</div>
       </div>
     </div>
     <div class="refer-tier-pills">
@@ -2553,9 +2596,9 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 
     <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;font-size:11.5px;color:var(--text-muted);line-height:1.65">
       <div style="font-weight:700;color:var(--primary-dark);margin-bottom:4px"><i class="fas fa-book-open"></i> রেফারেল নিয়মাবলী (Rules):</div>
-      <div><i class="fas fa-check-circle" style="color:var(--primary)"></i> আপনার রেফার লিংক বা কোড দিয়ে কেউ জয়েন করে <strong>অ্যাকাউন্ট একটিভ</strong> করলেই সাথে সাথে <strong>Level 1 (<span id="ruleL1Txt">10%</span>)</strong> ডাইরেক্ট কমিশন পাবেন।</div>
-      <div><i class="fas fa-check-circle" style="color:var(--primary)"></i> আপনার লেভেল-১ মেম্বার যখন অন্য কাউকে রেফার করে একটিভ করাবে, তখন আপনি পাবেন <strong>Level 2 (<span id="ruleL2Txt">5%</span>)</strong> বোনাস!</div>
-      <div><i class="fas fa-check-circle" style="color:var(--primary)"></i> অ্যাডমিন প্যানেল থেকে যেকোনো সময় কমিশনের হার আপডেট হতে পারে (<span id="dynRefBonusTxt" style="font-weight:700;color:var(--success)">সক্রিয়</span>)।</div>
+      <div><i class="fas fa-check-circle" style="color:var(--primary)"></i> আপনার রেফার লিংক বা কোড দিয়ে কেউ জয়েন করে <strong>অ্যাকাউন্ট একটিভ</strong> করলে আপনি অটোমেটিক <strong id="ruleRefBonusAmt" style="color:var(--success)">৳...</strong> বোনাস পাবেন এবং সে পরবর্তীতে যা কাজ করবে তার <strong>Level 1 (<span id="ruleL1Txt">10%</span>)</strong> কমিশন পাবেন।</div>
+      <div><i class="fas fa-check-circle" style="color:var(--primary)"></i> আপনার লেভেল-১ মেম্বার যখন অন্য কাউকে রেফার করে, তখন আপনি পাবেন <strong>Level 2 (<span id="ruleL2Txt">5%</span>)</strong> কমিশন (ডিরেক্ট টাকা নয়, শুধু কমিশন)!</div>
+      <div><i class="fas fa-check-circle" style="color:var(--primary)"></i> অ্যাডমিন প্যানেল থেকে নির্ধারিত বোনাস ও কমিশনের হার: <span id="dynRefBonusTxt" style="font-weight:700;color:var(--success)">সক্রিয়</span>।</div>
     </div>
   </div>
 
@@ -2808,7 +2851,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 </div>
 
 <script>
-// ============ SOUND EFFECTS & BENGALI FEMALE VOICE ASSISTANT ============
+// ============ SOUND EFFECTS & BENGALI FEMALE VOICE ASSISTANT (FEMALE VOICE ONLY) ============
 let audioCtx = null;
 let voiceEnabled = true;
 let authWelcomeSpoken = false;
@@ -2858,15 +2901,25 @@ function speakBangla(text) {
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'bn-BD';
-    utter.pitch = 1.25;
-    utter.rate = 0.96;
+    utter.rate = 0.95;
     utter.volume = 1.0;
 
     const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
-    const bnFemale = voices.find(v => v.lang.toLowerCase().includes('bn') && /female|woman|kalpana|tanisha|heera|bashkar|nabila|google/i.test(v.name))
-                  || voices.find(v => v.lang.toLowerCase().includes('bn'))
-                  || voices.find(v => /female|woman|google/i.test(v.name));
-    if(bnFemale) utter.voice = bnFemale;
+    const maleRegex = /\bmale\b|\bman\b|bashkar|pradeep|hemant|ravi|david|mark|george|daniel|james|alex|bhashkar/i;
+    const femaleRegex = /nabanita|tanisha|kalpana|heera|nabila|priti|priya|aditi|sangeeta|female|woman|girl|lekha|neerja/i;
+
+    // শুধুমাত্র বাংলা মেয়ে কণ্ঠ অগ্রাধিকার (পুরুষ কণ্ঠ সম্পূর্ণ বাদ)
+    const bnFemale = voices.find(v => v.lang.toLowerCase().includes('bn') && femaleRegex.test(v.name) && !maleRegex.test(v.name))
+                  || voices.find(v => v.lang.toLowerCase().includes('bn') && /google/i.test(v.name) && !maleRegex.test(v.name))
+                  || voices.find(v => v.lang.toLowerCase().includes('bn') && !maleRegex.test(v.name))
+                  || voices.find(v => femaleRegex.test(v.name) && !maleRegex.test(v.name));
+
+    if(bnFemale) {
+      utter.voice = bnFemale;
+      utter.pitch = femaleRegex.test(bnFemale.name) ? 1.24 : 1.38;
+    } else {
+      utter.pitch = 1.42;
+    }
 
     window.speechSynthesis.speak(utter);
   } catch(e) {
@@ -3126,6 +3179,7 @@ let djProofBase64 = '';
 let isSubmittingJobProof = false;
 const visitingInFlight = new Set();
 let visitCountdownTicker = null;
+let withdrawLockTicker = null;
 
 let currentPlanType = 'bdt';
 let selectedPlan = null;
@@ -3292,6 +3346,7 @@ async function doRegister() {
       referredBy: refCodeInput || '',
       status: 'inactive',
       totalAdsWatched: 0,
+      totalVisitsCompleted: 0,
       referBonusPaid: false,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     };
@@ -3355,15 +3410,16 @@ function showAuthToast(msg, type='') {
 }
 
 // ============ APP SETTINGS LOADER ============
-let appSettings = { minWithdraw: 100, 
+let appSettings = {
+  minWithdraw: 100,
   cryptoMinWithdraw: 100,
   usdRate: 120,
-  charge: 5, 
+  charge: 5,
   refBonus: 50,
   refLevel1Pct: 10,
   refLevel2Pct: 5,
-  signupBonus: 5, 
-  activationCharge: 100,
+  signupBonus: 5,
+  activationCharge: 50,
   codingPublishFee: 100,
   bkashNum: '01739323742',
   nagadNum: '01739323742',
@@ -3391,6 +3447,11 @@ async function getAppSettings() {
     }
   } catch(e) {}
 
+  applyAppSettingsToUI();
+  return appSettings;
+}
+
+function applyAppSettingsToUI() {
   const bkEl = document.getElementById('actBkash');
   if(bkEl) bkEl.textContent = appSettings.bkashNum || '01739323742';
 
@@ -3407,11 +3468,14 @@ async function getAppSettings() {
     if(binCard) binCard.style.display = 'flex';
   }
 
-  const ac = appSettings.activationCharge || 100;
+  // এডমিন প্যানেল থেকে দেওয়া অ্যাক্টিভেশন ফি সব জায়গায় শো করবে
+  const ac = Number(appSettings.activationCharge ?? 50);
   const actChargeEl = document.getElementById('act-charge-amount');
   if(actChargeEl) actChargeEl.textContent = '৳' + ac;
   const actBalReq = document.getElementById('act-bal-required');
   if(actBalReq) actBalReq.textContent = '৳' + ac;
+  const bannerChargeEl = document.getElementById('bannerActCharge');
+  if(bannerChargeEl) bannerChargeEl.textContent = '৳' + ac;
 
   const minBk = appSettings.minWithdraw || 100;
   const minCr = appSettings.cryptoMinWithdraw || 100;
@@ -3433,13 +3497,15 @@ async function getAppSettings() {
 
   const l1 = appSettings.refLevel1Pct !== undefined ? appSettings.refLevel1Pct : 10;
   const l2 = appSettings.refLevel2Pct !== undefined ? appSettings.refLevel2Pct : 5;
+  const rBonus = Number(appSettings.refBonus || 0);
   if(document.getElementById('refL1PctDisplay')) document.getElementById('refL1PctDisplay').textContent = l1 + '%';
   if(document.getElementById('refL2PctDisplay')) document.getElementById('refL2PctDisplay').textContent = l2 + '%';
   if(document.getElementById('ruleL1Txt')) document.getElementById('ruleL1Txt').textContent = l1 + '%';
   if(document.getElementById('ruleL2Txt')) document.getElementById('ruleL2Txt').textContent = l2 + '%';
+  if(document.getElementById('ruleRefBonusAmt')) document.getElementById('ruleRefBonusAmt').textContent = '৳' + rBonus;
 
   const dynRefTxt = document.getElementById('dynRefBonusTxt');
-  if(dynRefTxt) dynRefTxt.textContent = `সর্বোচ্চ ৳${appSettings.refBonus || 50} / ${l1}% + ${l2}%`;
+  if(dynRefTxt) dynRefTxt.textContent = `বোনাস ৳${rBonus} + ${l1}% (L1) / ${l2}% (L2)`;
 
   if(document.getElementById('adOneRewardTxt')) document.getElementById('adOneRewardTxt').textContent = (appSettings.adOneReward || 0.50).toFixed(2);
   if(document.getElementById('adTwoRewardTxt')) document.getElementById('adTwoRewardTxt').textContent = (appSettings.adTwoReward || 0.60).toFixed(2);
@@ -3448,9 +3514,10 @@ async function getAppSettings() {
   if(c1) c1.style.display = appSettings.adOneEnabled === false ? 'none' : 'block';
   const c2 = document.getElementById('adTwoCard');
   if(c2) c2.style.display = appSettings.adTwoEnabled === false ? 'none' : 'block';
-
-  return appSettings;
 }
+
+// অ্যাপ লোড হওয়ার সাথে সাথেই সেটিংস নিয়ে আসবে
+getAppSettings();
 
 // ============ COPY NUMBER / ID HELPER ============
 function copyNum(elId, label) {
@@ -3487,14 +3554,15 @@ function openAdminSupportModal() {
 
 // ============ STATE ============
 const state = {
-  user: { name: '', id: '', joined: '', status: 'inactive', uid: null, referCode: '', totalAdsWatched: 0 },
+  user: { name: '', id: '', joined: '', status: 'inactive', uid: null, referCode: '', referredBy: '', referBonusPaid: false, totalAdsWatched: 0, totalVisitsCompleted: 0 },
   balance: { main: 0, refer: 0 },
+  hasPendingActivation: false,
   completedTasks: new Set(),
   submittedJobProofs: {},
   approvedJobProofList: [],
   visitCompleted: new Set(),
   visitCompletedTimes: {},
-  appGiftCodes: {},      
+  appGiftCodes: {},
   redeemedCodes: [],
   transactions: [],
   selectedWithdrawAmount: null,
@@ -3512,9 +3580,9 @@ const state = {
   myCodingOrders: [],
   myPublishedCoding: [],
   userWithdrawals: [],
-  dailyTasks: [],   
-  visitTasks: [],   
-  selfAction: false,  
+  dailyTasks: [],
+  visitTasks: [],
+  selfAction: false,
   lastTxId: null,
   todayAdsOneCount: 0,
   todayAdsTwoCount: 0
@@ -3530,7 +3598,9 @@ let prevPkgStatuses = {};
 
 auth.onAuthStateChanged(async user => {
   if(user) {
-    db.collection('users').doc(user.uid).onSnapshot(doc => {
+    await getAppSettings();
+
+    db.collection('users').doc(user.uid).onSnapshot(async doc => {
       if(!doc.exists) return;
       const data = doc.data();
 
@@ -3545,7 +3615,6 @@ auth.onAuthStateChanged(async user => {
         return;
       }
 
-      document.getElementById('activationPage').style.display = 'none';
       document.getElementById('authPage').style.display = 'none';
       document.getElementById('actMainBal').textContent = '৳' + (data.balance || 0).toFixed(2);
       const ab = document.getElementById('activationBanner');
@@ -3559,7 +3628,7 @@ auth.onAuthStateChanged(async user => {
 
       if (previousBalance !== null && data.balance > previousBalance) {
         if (state.selfAction) {
-          state.selfAction = false; 
+          state.selfAction = false;
         } else {
           const diff = data.balance - previousBalance;
           showToast(`এডমিন আপনার অ্যাকাউন্টে ৳${diff.toFixed(2)} পাঠিয়েছেন!`, 'success');
@@ -3569,23 +3638,38 @@ auth.onAuthStateChanged(async user => {
 
       loadUserIntoApp(data, user.uid);
       updateLockStatus();
+      updateActivationLockUI();
 
       if(!dashboardWelcomeSpoken) {
         dashboardWelcomeSpoken = true;
         const uname = data.name || 'বন্ধু';
         setTimeout(() => {
-          speakBangla(`আসসালামু আলাইকুম ${uname} ভাই, আপনাকে আমাদের প্রাইম টাস্ক-এ স্বাগতম!`);
+          speakBangla(`আসসালামু আলাইকুম ${uname}, আপনাকে আমাদের প্রাইম টাস্ক-এ স্বাগতম!`);
         }, 450);
       }
 
+      // রেফার বোনাস: অ্যাকাউন্ট অ্যাক্টিভ + কমপক্ষে ১০টি ভিজিটিং জব পূরণ করলে অটো বোনাস যাবে
       if(data.status === 'active' && !data.referBonusPaid && data.referredBy) {
-        rewardTwoLevelReferral(user.uid, appSettings.activationCharge || 100);
+        let visitsDone = Number(data.totalVisitsCompleted || 0);
+        if(visitsDone < 10) {
+          try {
+            const vSnap = await db.collection('users').doc(user.uid).collection('visitedTasks').get();
+            const approvedCnt = vSnap.docs.filter(d => !d.data() || d.data().status !== 'rejected').length;
+            if(approvedCnt > visitsDone) visitsDone = approvedCnt;
+          } catch(e) {}
+        }
+        if(visitsDone >= 10) {
+          rewardTwoLevelReferral(user.uid);
+        }
       }
     });
 
     db.collection('activation_requests')
       .where('uid', '==', user.uid)
       .onSnapshot(snap => {
+        state.hasPendingActivation = snap.docs.some(d => d.data().status === 'pending');
+        updateActivationLockUI();
+
         if(!initialActLoaded) {
           snap.docs.forEach(d => { prevActStatuses[d.id] = d.data().status; });
           initialActLoaded = true;
@@ -3663,11 +3747,19 @@ auth.onAuthStateChanged(async user => {
       }
     });
 
-    db.collection('app_config').doc('settings').onSnapshot(() => {
-      getAppSettings();
+    db.collection('app_config').doc('settings').onSnapshot(doc => {
+      if(doc.exists) {
+        const d = doc.data();
+        appSettings = {
+          ...appSettings,
+          ...d,
+          bkashNum: d.bkashNum || '01739323742',
+          nagadNum: d.nagadNum || '01739323742'
+        };
+        applyAppSettingsToUI();
+      }
     });
 
-    getAppSettings();
     loadTeamMembers(user.uid);
     loadLeaderboard();
     loadJobHistory(user.uid);
@@ -3681,9 +3773,9 @@ auth.onAuthStateChanged(async user => {
   }
 });
 
-// ============ 2-LEVEL REFERRAL COMMISSION ============
+// ============ 2-LEVEL REFERRAL BONUS (ACTIVE + 10 VISITING JOBS) & 10% WORK COMMISSION ============
 const processingRefRewards = new Set();
-async function rewardTwoLevelReferral(uid, baseAmount) {
+async function rewardTwoLevelReferral(uid) {
   if(processingRefRewards.has(uid)) return;
   processingRefRewards.add(uid);
   try {
@@ -3694,10 +3786,18 @@ async function rewardTwoLevelReferral(uid, baseAmount) {
 
     if(u.status !== 'active' || u.referBonusPaid || !u.referredBy) return;
 
+    // শর্ত: অ্যাকাউন্ট একটিভ + ১০টি ভিজিটিং জব পূরণ হতে হবে
+    let visitsDone = Number(u.totalVisitsCompleted || 0);
+    if(visitsDone < 10) {
+      const vSnap = await userRef.collection('visitedTasks').get();
+      const cnt = vSnap.docs.filter(d => !d.data() || d.data().status !== 'rejected').length;
+      if(cnt > visitsDone) visitsDone = cnt;
+    }
+    if(visitsDone < 10) return;
+
     const settings = await getAppSettings();
-    const l1Pct = settings.refLevel1Pct !== undefined ? Number(settings.refLevel1Pct) : 10;
     const l2Pct = settings.refLevel2Pct !== undefined ? Number(settings.refLevel2Pct) : 5;
-    const baseAmt = Number(baseAmount) || Number(settings.activationCharge) || 100;
+    const adminRefBonus = Number(settings.refBonus || 0);
 
     const claimed = await db.runTransaction(async t => {
       const fresh = await t.get(userRef);
@@ -3711,31 +3811,33 @@ async function rewardTwoLevelReferral(uid, baseAmount) {
     if(!snap1.empty) {
       const ref1Doc = snap1.docs[0];
       const ref1Data = ref1Doc.data();
-      const l1Bonus = Number(((baseAmt * l1Pct) / 100).toFixed(2));
+      const l1Bonus = adminRefBonus > 0
+        ? adminRefBonus
+        : Number((((Number(settings.activationCharge) || 50) * (settings.refLevel1Pct ?? 10)) / 100).toFixed(2));
 
       if(l1Bonus > 0) {
         await ref1Doc.ref.update({
           referBalance: firebase.firestore.FieldValue.increment(l1Bonus)
         });
         await ref1Doc.ref.collection('transactions').add({
-          title: `Level 1 Refer (${l1Pct}%) — ${u.name} (ID: ${u.userId})`,
+          title: `Refer Bonus — ${u.name} (ID: ${u.userId})`,
           amount: l1Bonus,
           positive: true,
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
       }
 
-      if(ref1Data.referredBy) {
+      if(ref1Data.referredBy && l1Bonus > 0 && l2Pct > 0) {
         const snap2 = await db.collection('users').where('referCode', '==', ref1Data.referredBy.trim().toUpperCase()).limit(1).get();
         if(!snap2.empty) {
           const ref2Doc = snap2.docs[0];
-          const l2Bonus = Number(((baseAmt * l2Pct) / 100).toFixed(2));
+          const l2Bonus = Number(((l1Bonus * l2Pct) / 100).toFixed(2));
           if(l2Bonus > 0) {
             await ref2Doc.ref.update({
               referBalance: firebase.firestore.FieldValue.increment(l2Bonus)
             });
             await ref2Doc.ref.collection('transactions').add({
-              title: `Level 2 Refer (${l2Pct}%) — ${u.name} (via ${ref1Data.name})`,
+              title: `Level 2 Commission (${l2Pct}%) — ${u.name}`,
               amount: l2Bonus,
               positive: true,
               createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -3746,6 +3848,60 @@ async function rewardTwoLevelReferral(uid, baseAmount) {
     }
   } catch(e) {
     console.error('2-Level Refer reward error:', e);
+  } finally {
+    processingRefRewards.delete(uid);
+  }
+}
+
+// প্রতিটি কাজ থেকে অটোমেটিক ১০% রেফারেল কমিশন (লেভেল-১: ১০%, লেভেল-২: ৫%)
+async function creditWorkReferralCommission(uid, earnedAmount, sourceLabel) {
+  try {
+    if(!uid || !earnedAmount || earnedAmount <= 0) return;
+    if(!state.user.referredBy) return;
+
+    const settings = await getAppSettings();
+    const l1Pct = settings.refLevel1Pct !== undefined ? Number(settings.refLevel1Pct) : 10;
+    const l2Pct = settings.refLevel2Pct !== undefined ? Number(settings.refLevel2Pct) : 5;
+
+    const snap1 = await db.collection('users').where('referCode', '==', state.user.referredBy.trim().toUpperCase()).limit(1).get();
+    if(snap1.empty) return;
+
+    const ref1Doc = snap1.docs[0];
+    const ref1Data = ref1Doc.data();
+    const l1Comm = Number(((earnedAmount * l1Pct) / 100).toFixed(2));
+
+    if(l1Comm > 0) {
+      await ref1Doc.ref.update({
+        referBalance: firebase.firestore.FieldValue.increment(l1Comm)
+      });
+      await ref1Doc.ref.collection('transactions').add({
+        title: `Work Commission (${l1Pct}%) — ${state.user.name} (${sourceLabel})`,
+        amount: l1Comm,
+        positive: true,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    if(ref1Data.referredBy && l2Pct > 0) {
+      const snap2 = await db.collection('users').where('referCode', '==', ref1Data.referredBy.trim().toUpperCase()).limit(1).get();
+      if(!snap2.empty) {
+        const ref2Doc = snap2.docs[0];
+        const l2Comm = Number(((earnedAmount * l2Pct) / 100).toFixed(2));
+        if(l2Comm > 0) {
+          await ref2Doc.ref.update({
+            referBalance: firebase.firestore.FieldValue.increment(l2Comm)
+          });
+          await ref2Doc.ref.collection('transactions').add({
+            title: `Level 2 Work Commission (${l2Pct}%) — ${state.user.name}`,
+            amount: l2Comm,
+            positive: true,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        }
+      }
+    }
+  } catch(e) {
+    console.log('Work commission error:', e);
   }
 }
 
@@ -3867,6 +4023,7 @@ async function watchSingleAd(zone) {
     }, { merge: true });
 
     await batch.commit();
+    creditWorkReferralCommission(user.uid, reward, `Ad Zone ${zone}`);
   } catch(e) {
     console.error('Ad Reward Error:', e);
   }
@@ -3890,11 +4047,58 @@ function updateLockStatus() {
   }
 }
 
-// ============ ACCOUNT ACTIVATION ============
+// ============ ACCOUNT ACTIVATION (SINGLE SUBMIT LOCK & DYNAMIC ADMIN CHARGE) ============
+function openActivationPage() {
+  applyAppSettingsToUI();
+  updateActivationLockUI();
+  document.getElementById('activationPage').style.display = 'flex';
+  if(state.hasPendingActivation) {
+    speakBangla('আপনার অ্যাকাউন্ট একটিভ রিকোয়েস্ট পাঠানো হয়েছে। দুই থেকে তিন ঘণ্টার মধ্যে আপনার অ্যাকাউন্টটি একটিভ করে দেওয়া হবে।');
+  }
+}
+
+function updateActivationLockUI() {
+  const lockBox = document.getElementById('actPendingLockBox');
+  const formArea = document.getElementById('actFormArea');
+  const ac = Number(appSettings.activationCharge ?? 50);
+
+  if(lockBox && formArea) {
+    if(state.hasPendingActivation && state.user.status === 'inactive') {
+      lockBox.style.display = 'block';
+      formArea.style.display = 'none';
+    } else {
+      lockBox.style.display = 'none';
+      formArea.style.display = 'block';
+    }
+  }
+
+  const bTitle = document.getElementById('bannerActTitle');
+  const bSub = document.getElementById('bannerActSubtitle');
+  const bBtn = document.getElementById('bannerActBtn');
+  if(bTitle && bSub && bBtn) {
+    if(state.hasPendingActivation && state.user.status === 'inactive') {
+      bTitle.textContent = 'রিকোয়েস্ট পেন্ডিং আছে (লক)';
+      bSub.innerHTML = '২ থেকে ৩ ঘণ্টার মধ্যে আপনার অ্যাকাউন্টটি একটিভ করে দেওয়া হবে';
+      bBtn.innerHTML = '<i class="fas fa-hourglass-half"></i> ভেরিফিকেশন চলছে...';
+    } else {
+      bTitle.textContent = 'অ্যাকাউন্ট একটিভ করুন';
+      bSub.innerHTML = `মাত্র <strong id="bannerActCharge">৳${ac}</strong> দিয়ে সব ফিচার আনলক করুন`;
+      bBtn.innerHTML = '<i class="fas fa-unlock-alt"></i> এখনই একটিভ করুন <i class="fas fa-arrow-right"></i>';
+    }
+  }
+}
+
 async function activateWithBalance() {
   const user = auth.currentUser;
   if(!user) return;
-  const actAmt = appSettings.activationCharge || 100;
+  if(state.hasPendingActivation) {
+    showToast('আপনার একটি রিকোয়েস্ট ইতিমধ্যে পেন্ডিং আছে! ২-৩ ঘণ্টা অপেক্ষা করুন।', 'error');
+    speakBangla('আপনার অ্যাকাউন্ট একটিভ রিকোয়েস্ট ইতিমধ্যে পাঠানো হয়েছে। দুই থেকে তিন ঘণ্টার মধ্যে আপনার অ্যাকাউন্টটি একটিভ করে দেওয়া হবে।');
+    return;
+  }
+
+  const settings = await getAppSettings();
+  const actAmt = Number(settings.activationCharge ?? 50);
   if(state.balance.main < actAmt) {
     showToast('আপনার অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই (কমপক্ষে ৳' + actAmt + ' প্রয়োজন)', 'error');
     speakBangla('আপনার অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই।');
@@ -3926,7 +4130,7 @@ async function activateWithBalance() {
     speakBangla('অভিনন্দন! আপনার অ্যাকাউন্টটি এখন একটিভ হয়েছে।');
     document.getElementById('activationPage').style.display = 'none';
 
-    rewardTwoLevelReferral(user.uid, actAmt);
+    rewardTwoLevelReferral(user.uid);
   } catch(e) {
     showToast('Error: ' + e.message, 'error');
   }
@@ -3969,6 +4173,12 @@ function onActMethodChange() {
 async function submitActivationRequest() {
   const user = auth.currentUser;
   if(!user) return;
+
+  if(state.hasPendingActivation) {
+    showToast('আপনি ইতিমধ্যে রিকোয়েস্ট পাঠিয়েছেন! ২ থেকে ৩ ঘণ্টার মধ্যে অ্যাকাউন্ট একটিভ করে দেওয়া হবে।', 'error');
+    speakBangla('আপনার অ্যাকাউন্ট একটিভ রিকোয়েস্ট পাঠানো হয়েছে। দুই থেকে তিন ঘণ্টার মধ্যে আপনার অ্যাকাউন্টটি একটিভ করে দেওয়া হবে।');
+    return;
+  }
   
   const method = document.getElementById('actMethod').value;
   const sender = document.getElementById('actSender').value.trim();
@@ -3977,8 +4187,14 @@ async function submitActivationRequest() {
   if(!method) { showToast('পেমেন্ট মাধ্যম সিলেক্ট করুন', 'error'); return; }
   if(!sender) { showToast(method==='binance'?'আপনার Binance Pay ID দিন':'সেন্ডার মোবাইল নম্বর দিন', 'error'); return; }
   if(!trxid) { showToast('ট্রানজেকশন আইডি বা অর্ডার আইডি দিন', 'error'); return; }
+
+  const btn = document.getElementById('btnSubmitActivationReq');
+  if(btn) btn.disabled = true;
   
   try {
+    const settings = await getAppSettings();
+    const acAmt = Number(settings.activationCharge ?? 50);
+
     await db.collection('activation_requests').add({
       uid: user.uid,
       userId: String(state.user.id),
@@ -3986,22 +4202,33 @@ async function submitActivationRequest() {
       method: method,
       senderNumber: sender,
       trxId: trxid,
-      amount: appSettings.activationCharge || 100,
+      amount: acAmt,
       status: 'pending',
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
     
-    showToast('আপনার রিকোয়েস্ট জমা হয়েছে! ২-৩ ঘণ্টার মধ্যে অ্যাপ্রুভ করে দেওয়া হবে।', 'success');
-    speakBangla('আপনার অ্যাকাউন্ট একটিভ রিকোয়েস্ট পাঠানো হয়েছে। আশা করি দুই থেকে তিন ঘণ্টার মধ্যে অ্যাপ্রুভ করে দেওয়া হবে।');
+    state.hasPendingActivation = true;
+    updateActivationLockUI();
     document.getElementById('actMethod').value = '';
     document.getElementById('actSender').value = '';
     document.getElementById('actTrx').value = '';
+
+    showToast('রিকোয়েস্ট পাঠানো হয়েছে! ২-৩ ঘণ্টার মধ্যে আপনার অ্যাকাউন্টটি একটিভ করে দেওয়া হবে।', 'success');
+    speakBangla('আপনার অ্যাকাউন্ট একটিভ রিকোয়েস্ট পাঠানো হয়েছে। দুই থেকে তিন ঘণ্টার মধ্যে আপনার অ্যাকাউন্টটি একটিভ করে দেওয়া হবে।');
+
+    setTimeout(() => {
+      document.getElementById('activationPage').style.display = 'none';
+      showPage('home', true);
+    }, 1800);
   } catch(e) {
     showToast('Error: ' + e.message, 'error');
+  } finally {
+    if(btn) btn.disabled = false;
   }
 }
 
-function showBannedMessage() { const authCard = document.querySelector('.auth-card');
+function showBannedMessage() {
+  const authCard = document.querySelector('.auth-card');
   if(authCard) {
     authCard.innerHTML = `
       <div style="text-align:center;padding:20px">
@@ -4022,7 +4249,10 @@ function loadUserIntoApp(data, uid) {
   state.user.uid = uid;
   state.user.photoUrl = data.photoUrl || '';
   state.user.referCode = data.referCode || (data.name.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0,5) + (data.userId||''));
+  state.user.referredBy = data.referredBy || '';
+  state.user.referBonusPaid = !!data.referBonusPaid;
   state.user.totalAdsWatched = data.totalAdsWatched || 0;
+  state.user.totalVisitsCompleted = data.totalVisitsCompleted || 0;
   state.balance.main = data.balance || 0;
   state.balance.refer = data.referBalance || 0;
 
@@ -4114,7 +4344,7 @@ function setAvatars(photoUrl, name) {
   });
 }
 
-// ============ BENGALI TIME FORMATTER (FOR 24H VISITING JOB RESET) ============
+// ============ BENGALI TIME FORMATTER (FOR 24H VISITING JOB & WITHDRAW RESET) ============
 function toBanglaDigits(input) {
   const bn = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
   return String(input).replace(/\d/g, d => bn[d]);
@@ -4140,7 +4370,7 @@ function formatBanglaResetClock(ms) {
 }
 
 function formatVisitRemainingTimer(ms) {
-  if(ms <= 0) return '00:00:00';
+  if(ms <= 0) return '00h 00m 00s';
   const totalSec = Math.floor(ms / 1000);
   const hrs = Math.floor(totalSec / 3600);
   const mins = Math.floor((totalSec % 3600) / 60);
@@ -4180,6 +4410,14 @@ function announcePageVoice(id) {
       speakBangla('স্বাগতম আমাদের অয়েল মাইনিং প্যাকেজ পেজের ভেতরে।');
     }
     return;
+  }
+
+  if(id === 'withdraw') {
+    const lockInfo = getWithdraw24hLockInfo();
+    if(lockInfo.locked) {
+      speakBangla(`আজকে আপনি উত্তোলন দিতে পারবেন না। আগামীকাল ঠিক ${lockInfo.clockInfo.speechText} আবার উত্তোলন দিতে পারবেন।`);
+      return;
+    }
   }
 
   if(id === 'visitingJob') {
@@ -4254,7 +4492,7 @@ function showPage(id, skipReload = false) {
     if(id === 'reselling') { renderResellCatalog(); renderResellHistory(); }
     if(id === 'codingSell') { renderCodingMarketplace(); renderPurchasedCoding(); }
     if(id === 'wallet') updateWalletUI();
-    if(id === 'withdraw') { getAppSettings(); calculateCryptoConversion(); }
+    if(id === 'withdraw') { getAppSettings(); calculateCryptoConversion(); renderWithdrawLockState(); }
     if(id === 'jobHistory') renderJobHistory();
     if(id === 'facebookSell') { updateLockStatus(); renderSellSubmissions('facebook'); }
     if(id === 'gmailSell') renderSellSubmissions('gmail');
@@ -4609,7 +4847,7 @@ function renderResellHistory() {
   }).join('');
 }
 
-// ============ CODING MARKETPLACE (FIXED: SHOW ALL ITEMS ADDED FROM ADMIN PANEL) ============
+// ============ CODING MARKETPLACE ============
 function getCodingImages(item) {
   if(Array.isArray(item.images) && item.images.length) return item.images;
   if(item.images && typeof item.images === 'object') {
@@ -4683,7 +4921,6 @@ function loadCodingMarketplaceFromFirestore(uid) {
       };
     }).sort((a, b) => b.rawTime - a.rawTime);
 
-    // শুধুমাত্র ইউজারের পেন্ডিং সাবমিশন বা রিজেক্টেড আইটেম বাদে এডমিনের সব কোডিং দেখাবে
     const liveItems = allItems.filter(item => {
       const st = String(item.status || '').toLowerCase().trim();
       const isRejected = st === 'rejected' || st === 'deleted' || st === 'inactive';
@@ -5256,16 +5493,16 @@ function generateAiResponse(query) {
     return 'হ্যালো! আমি PRIME TASK এআই সহকারী। আপনার যেকোনো সমস্যা থাকলে আমাকে বিস্তারিত বলুন, অথবা সরাসরি এডমিনের সাথে কথা বলতে উপরের "এডমিন সাপোর্ট" বাটনে চাপ দিন!';
   }
   if(q.includes('উইথড্র') || q.includes('withdraw') || q.includes('টাকা তুলব') || q.includes('টাকা তুলতে')) {
-    return `<strong>উইথড্র করার নিয়ম:</strong><br>১. বিকাশ ও নগদে সর্বনিম্ন উইথড্র ৳${appSettings.minWithdraw || 100} এবং বাইনান্সে সর্বনিম্ন ৳${appSettings.cryptoMinWithdraw || 100}।<br>২. ওয়ালেট বা উইথড্র পেজের ওপর থেকে সরাসরি bKash, Nagad বা Binance লোগো সিলেক্ট করে টাকা তুলতে পারবেন।`;
+    return `<strong>উইথড্র করার নিয়ম:</strong><br>১. বিকাশ ও নগদে সর্বনিম্ন উইথড্র ৳${appSettings.minWithdraw || 100} এবং বাইনান্সে সর্বনিম্ন ৳${appSettings.cryptoMinWithdraw || 100}।<br>২. দিনে একবার উত্তোলন দিতে পারবেন। ওয়ালেট বা উইথড্র পেজ থেকে bKash, Nagad বা Binance সিলেক্ট করে টাকা তুলতে পারবেন।`;
   }
   if(q.includes('এক্টিভ') || q.includes('active') || q.includes('একটিভ')) {
-    return `<strong>অ্যাকাউন্ট একটিভ করার নিয়ম:</strong><br>হোমপেজে থাকা "অ্যাকাউন্ট একটিভ করুন" বাটনে ক্লিক করুন। মাত্র ৳${appSettings.activationCharge || 100} বিকাশ, নগদ বা বাইনান্স দিয়ে ডিপোজিট করে অথবা ব্যালেন্স কেটে একাউন্ট একটিভ করুন।`;
+    return `<strong>অ্যাকাউন্ট একটিভ করার নিয়ম:</strong><br>হোমপেজে থাকা "অ্যাকাউন্ট একটিভ করুন" বাটনে ক্লিক করুন। মাত্র ৳${appSettings.activationCharge ?? 50} বিকাশ, নগদ বা বাইনান্স দিয়ে ডিপোজিট করে অথবা ব্যালেন্স কেটে একাউন্ট একটিভ করুন।`;
   }
   if(q.includes('কাজ') || q.includes('job') || q.includes('টাস্ক') || q.includes('task') || q.includes('এড') || q.includes('ad')) {
     return `<strong>কাজের নিয়ম:</strong><br>১. <strong>Oil Mining:</strong> ৪০ দিনের অয়েল মাইনিং প্যাকেজ থেকে প্রতিদিন রাত ৮টায় অটো আয় করুন।<br>২. <strong>Daily &amp; Visiting Job:</strong> জবের স্ক্রিনশট ও প্রুফ দিয়ে এবং ভিজিটিং লিংকে ভিজিট করে আয় করুন।<br>৩. <strong>Reselling &amp; Coding:</strong> প্রোডাক্ট রিসেল ও কোডিং কেনাবেচা করে আয় করুন।`;
   }
   if(q.includes('রেফার') || q.includes('refer') || q.includes('bonus') || q.includes('বোনাস')) {
-    return `<strong>২-লেভেল রেফারেল বোনাস:</strong><br>আপনার রেফার লিংক বা কোড দিয়ে কেউ জয়েন করে অ্যাকাউন্ট একটিভ করলেই পাবেন <strong>Level 1 (${appSettings.refLevel1Pct ?? 10}%)</strong> এবং আপনার টিম থেকে পাবেন <strong>Level 2 (${appSettings.refLevel2Pct ?? 5}%)</strong> কমিশন!`;
+    return `<strong>২-লেভেল রেফারেল বোনাস:</strong><br>আপনার রেফার লিংক বা কোড দিয়ে কেউ জয়েন করে অ্যাকাউন্ট একটিভ করলে আপনি পাবেন <strong>৳${appSettings.refBonus || 50}</strong> বোনাস এবং পরবর্তীতে তার প্রতি কাজ থেকে <strong>Level 1 (${appSettings.refLevel1Pct ?? 10}%)</strong> ও টিম থেকে <strong>Level 2 (${appSettings.refLevel2Pct ?? 5}%)</strong> কমিশন!`;
   }
   return `ধন্যবাদ আপনার প্রশ্নের জন্য! PRIME TASK-এ আপনি প্রতিদিন অয়েল মাইনিং, রিসেলিং, কোডিং কেনাবেচা ও টাস্ক সম্পন্ন করে নিশ্চিন্তে আয় করতে পারেন। জরুরি প্রয়োজনে উপরের <strong>"এডমিন সাপোর্ট"</strong> বাটনে চাপ দিয়ে সরাসরি যোগাযোগ করুন!`;
 }
@@ -5295,7 +5532,93 @@ function updateBalanceUI() {
   if(wb) wb.textContent = '৳ ' + (state.balance.main + state.balance.refer).toFixed(2);
 }
 
-// ============ WITHDRAW & DYNAMIC FULL-PAGE THEME + VOICE CONFIRMATION ============
+// ============ WITHDRAW: 24-HOUR LOCK + 2 ACTIVE REFERRALS (1ST) + VIP OIL MINING (2ND+) ============
+function getWithdraw24hLockInfo() {
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const now = Date.now();
+  const validList = (state.userWithdrawals || []).filter(w => w.status !== 'rejected' && w.rawTime);
+  if(!validList.length) return { locked: false };
+
+  const latest = validList.reduce((a, b) => (a.rawTime > b.rawTime ? a : b));
+  const elapsed = now - latest.rawTime;
+  if(elapsed >= 0 && elapsed < DAY_MS) {
+    const resetAtMs = latest.rawTime + DAY_MS;
+    const remMs = Math.max(0, resetAtMs - now);
+    const clockInfo = formatBanglaResetClock(resetAtMs);
+    return { locked: true, resetAtMs, remMs, clockInfo, method: latest.method };
+  }
+  return { locked: false };
+}
+
+function renderWithdrawLockState() {
+  const lockCard = document.getElementById('withdraw24hLockCard');
+  const formWrap = document.getElementById('withdrawFormWrap');
+  if(!lockCard || !formWrap) return;
+
+  const lockInfo = getWithdraw24hLockInfo();
+  if(lockInfo.locked) {
+    formWrap.style.display = 'none';
+    lockCard.style.display = 'block';
+    lockCard.innerHTML = `
+      <div class="visit-done-fullcard" style="margin-top:6px">
+        <div style="width:70px;height:70px;margin:0 auto 12px;border-radius:50%;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.45);display:flex;align-items:center;justify-content:center;font-size:30px">
+          <i class="fas fa-lock"></i>
+        </div>
+        <h3 style="font-size:20px;font-weight:800;margin-bottom:4px">আজকের উত্তোলন সম্পন্ন হয়েছে!</h3>
+        <div style="font-size:12px;opacity:0.9">দিনে একবার উত্তোলন দেওয়া যায়। পরবর্তী উত্তোলনের সময়:</div>
+        <div class="visit-timer-pill" id="wdLockLiveTimer" data-reset-ms="${lockInfo.resetAtMs}">
+          ${formatVisitRemainingTimer(lockInfo.remMs)}
+        </div>
+        <div class="visit-reset-info-box">
+          <i class="fas fa-calendar-check" style="margin-right:5px;color:#fde68a"></i>
+          আজকে আপনি উত্তোলন দিতে পারবেন না। আগামীকাল ঠিক <strong>${lockInfo.clockInfo.timeText}</strong> আবার উত্তোলন দিতে পারবেন!
+        </div>
+      </div>
+    `;
+    startWithdrawLockTicker();
+  } else {
+    lockCard.style.display = 'none';
+    formWrap.style.display = 'block';
+    if(withdrawLockTicker) {
+      clearInterval(withdrawLockTicker);
+      withdrawLockTicker = null;
+    }
+  }
+}
+
+function startWithdrawLockTicker() {
+  if(withdrawLockTicker) clearInterval(withdrawLockTicker);
+  withdrawLockTicker = setInterval(() => {
+    const timerEl = document.getElementById('wdLockLiveTimer');
+    if(!timerEl || !timerEl.dataset.resetMs) return;
+    const target = Number(timerEl.dataset.resetMs);
+    const rem = Math.max(0, target - Date.now());
+    timerEl.textContent = formatVisitRemainingTimer(rem);
+    if(rem <= 0) {
+      clearInterval(withdrawLockTicker);
+      withdrawLockTicker = null;
+      renderWithdrawLockState();
+    }
+  }, 1000);
+}
+
+function showWithdrawRulePopup(title, bodyHtml, speechText, btnText, btnAction) {
+  const titleEl = document.getElementById('wdRuleModalTitle');
+  const bodyEl = document.getElementById('wdRuleModalBody');
+  const btnEl = document.getElementById('wdRuleModalActionBtn');
+  if(titleEl) titleEl.textContent = title;
+  if(bodyEl) bodyEl.innerHTML = bodyHtml;
+  if(btnEl) {
+    btnEl.innerHTML = btnText || 'ঠিক আছে';
+    btnEl.onclick = () => {
+      closeModal('withdrawRuleModal');
+      if(typeof btnAction === 'function') btnAction();
+    };
+  }
+  showModal('withdrawRuleModal');
+  if(speechText) speakBangla(speechText);
+}
+
 function openWithdrawWithMethod(method) {
   showPage('withdraw');
   setTimeout(() => selectWithdrawMethodCard(method, true), 50);
@@ -5418,6 +5741,15 @@ async function processWithdraw() {
     return;
   }
 
+  // ১. ২৪ ঘণ্টা লক চেক (দিনে একবার)
+  const lockInfo = getWithdraw24hLockInfo();
+  if(lockInfo.locked) {
+    renderWithdrawLockState();
+    showToast(`আজকে উত্তোলন দিতে পারবেন না! আগামীকাল ${lockInfo.clockInfo.timeText} দিতে পারবেন।`, 'error');
+    speakBangla(`আজকে আপনি উত্তোলন দিতে পারবেন না। আগামীকাল ঠিক ${lockInfo.clockInfo.speechText} আবার উত্তোলন দিতে পারবেন।`);
+    return;
+  }
+
   const method = document.getElementById('withdrawMethod').value;
   const account = document.getElementById('withdrawAccount').value.trim();
   const amt = state.selectedWithdrawAmount;
@@ -5446,6 +5778,60 @@ async function processWithdraw() {
     return;
   }
 
+  // ২. রেফার ও VIP প্যাকেজ শর্ত যাচাই (আগে কোথাও লেখা থাকবে না, শুধু উত্তোলন দিতে গেলে চেক হবে)
+  const nowMs = Date.now();
+  const FORTY_DAYS_MS = 40 * 24 * 60 * 60 * 1000;
+  const hasActiveVipPackage = (state.myPackages || []).some(
+    mp => mp.status === 'approved' && (nowMs - mp.rawTime) < FORTY_DAYS_MS
+  );
+
+  if(!hasActiveVipPackage) {
+    const previousValidWithdrawals = (state.userWithdrawals || []).filter(w => w.status !== 'rejected');
+
+    if(previousValidWithdrawals.length === 0) {
+      // নতুন ইউজারের প্রথমবার উত্তোলন -> ২ জন একটিভ রেফার লাগবে
+      let activeRefCount = (state.members || []).filter(m => m.status === 'active').length;
+      try {
+        if(state.user.referCode) {
+          const refSnap = await db.collection('users').where('referredBy', '==', state.user.referCode).get();
+          activeRefCount = refSnap.docs.filter(d => d.data().status === 'active').length;
+        }
+      } catch(e) {}
+
+      if(activeRefCount < 2) {
+        const msgText = activeRefCount === 1
+          ? 'আপনার ১টি একটিভ রেফার কমপ্লিট হয়েছে, ভাই আরেকটি একটিভ রেফার কমপ্লিট হয়নি! উত্তোলন দিতে হলে আপনার মোট ২ জন একটিভ রেফার লাগবে।'
+          : 'আপনার এখনো কোনো একটিভ রেফার কমপ্লিট হয়নি! উত্তোলন দিতে হলে আপনার ২ জন একটিভ রেফার লাগবে।';
+
+        const speechText = activeRefCount === 1
+          ? 'আপনার একটি একটিভ রেফার কমপ্লিট হয়েছে, আরেকটি একটিভ রেফার কমপ্লিট হয়নি। উত্তোলন দিতে হলে আপনার দুইজন একটিভ রেফার লাগবে।'
+          : 'আপনার এখনো কোনো একটিভ রেফার কমপ্লিট হয়নি। উত্তোলন দিতে হলে আপনার দুইজন একটিভ রেফার লাগবে।';
+
+        showWithdrawRulePopup(
+          'একটিভ রেফার প্রয়োজন (২ জন)',
+          `<div style="margin-bottom:8px;font-size:15px;color:#1d4ed8">একটিভ রেফার: <strong>${toBanglaDigits(activeRefCount)} / ২ জন</strong></div>${msgText}`,
+          speechText,
+          '<i class="fas fa-users"></i> রেফার টিম পেজে যান',
+          () => showPage('team')
+        );
+        return;
+      }
+    } else {
+      // ২য় বা পরবর্তী উত্তোলন -> VIP Oil Mining প্যাকেজ কিনতে বলবে
+      const vipMsg = 'আপনি প্রথমবার উত্তোলন করেছেন। দ্বিতীয়বার ও প্রতিদিন আনলিমিটেড উত্তোলন দিতে হলে আমাদের অয়েল মাইনিং প্রজেক্ট থেকে যেকোনো একটি ভিআইপি প্যাকেজ কিনুন, তাহলে আপনি আনলিমিটেড প্রতিদিন উত্তোলন দিতে পারবেন ইনশাআল্লাহ!';
+      const vipSpeech = 'আপনি আমাদের অয়েল মাইনিং প্রজেক্ট থেকে যেকোনো একটি ভিআইপি প্যাকেজ কিনুন, তাহলে আপনি আনলিমিটেড প্রতিদিন উত্তোলন দিতে পারবেন ইনশাআল্লাহ।';
+
+      showWithdrawRulePopup(
+        'আনলিমিটেড উত্তোলনের জন্য VIP প্যাকেজ',
+        `<div style="margin-bottom:8px;color:#059669"><i class="fas fa-oil-can"></i> অয়েল মাইনিং VIP প্রজেক্ট</div>${vipMsg}`,
+        vipSpeech,
+        '<i class="fas fa-gem"></i> অয়েল মাইনিং প্যাকেজ দেখুন',
+        () => showPage('membership')
+      );
+      return;
+    }
+  }
+
   triggerMonetagAd();
 
   const rate = appSettings.usdRate || 120;
@@ -5463,6 +5849,7 @@ async function processWithdraw() {
     else state.balance.refer = newBal;
     updateBalanceUI();
 
+    const submitTimeMs = Date.now();
     await db.collection('withdrawals').add({
       uid: user.uid,
       userId: String(state.user.id),
@@ -5474,6 +5861,7 @@ async function processWithdraw() {
       dollarAmount: dollarAmount ? `$${dollarAmount}` : null,
       balanceType: state.activeWithdrawTab,
       status: 'pending',
+      createdAtMs: submitTimeMs,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
 
@@ -5484,12 +5872,17 @@ async function processWithdraw() {
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
 
-    showToast('উইথড্র রিকোয়েস্ট সফলভাবে সাবমিট হয়েছে!', 'success');
-    speakBangla(`আপনার উত্তোলন রিকোয়েস্টটি পাঠানো হয়েছে। আপনার মেথড হলো ${methodBangla}। চব্বিশ ঘণ্টার মধ্যে আপনার টাকাটি পাঠিয়ে দেওয়া হবে।`);
     document.getElementById('customWithdrawAmount').value = '';
     document.getElementById('withdrawAccount').value = '';
     document.querySelectorAll('.withdraw-amount-btn').forEach(b => b.classList.remove('selected'));
     state.selectedWithdrawAmount = null;
+
+    const nextResetMs = submitTimeMs + 24 * 60 * 60 * 1000;
+    const nextClock = formatBanglaResetClock(nextResetMs);
+
+    renderWithdrawLockState();
+    showToast(`উইথড্র রিকোয়েস্ট সফল! আগামীকাল ${nextClock.timeText} আবার উত্তোলন দিতে পারবেন।`, 'success');
+    speakBangla(`আপনার উত্তোলন রিকোয়েস্টটি পাঠানো হয়েছে। আপনার মেথড হলো ${methodBangla}। চব্বিশ ঘণ্টার মধ্যে আপনার টাকাটি পাঠিয়ে দেওয়া হবে। আজকে আর উত্তোলন দিতে পারবেন না, আগামীকাল ঠিক ${nextClock.speechText} আবার উত্তোলন দিতে পারবেন।`);
   } catch(e) {
     showToast('Error: ' + e.message, 'error');
   }
@@ -5503,16 +5896,21 @@ function loadUserWithdrawals(uid) {
       if(snap) {
         state.userWithdrawals = snap.docs.map(doc => {
           const d = doc.data();
-          const t = d.createdAt ? (d.createdAt.toDate ? d.createdAt.toDate() : new Date(d.createdAt)) : new Date();
+          let tMs = Number(d.createdAtMs || 0);
+          if(!tMs) {
+            const t = d.createdAt ? (d.createdAt.toDate ? d.createdAt.toDate() : new Date(d.createdAt)) : new Date();
+            tMs = t.getTime();
+          }
           return {
             id: doc.id,
             ...d,
-            rawTime: t.getTime(),
-            date: t.toLocaleString('en-GB')
+            rawTime: tMs,
+            date: new Date(tMs).toLocaleString('en-GB')
           };
         }).sort((a, b) => b.rawTime - a.rawTime);
 
         renderUserWithdrawalHistory();
+        renderWithdrawLockState();
       }
     });
 }
@@ -5692,6 +6090,7 @@ async function submitDailyJobProof() {
       screenshot: screenshot,
       proofText: proofText,
       status: 'pending',
+      refCommissionPaid: false,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
 
@@ -5741,6 +6140,19 @@ function loadUserJobProofs(uid) {
             date: new Date(item.rawTime || Date.now()).toLocaleString('en-GB'),
             status: 'Approved'
           });
+
+          // ডেইলি জব অ্যাপ্রুভ হলে ১০% রেফারেল কমিশন অটো যোগ হবে
+          if(!item.refCommissionPaid && item.reward > 0 && state.user.referredBy) {
+            const jpRef = db.collection('job_proofs').doc(item.id);
+            db.runTransaction(async t => {
+              const docSnap = await t.get(jpRef);
+              if(!docSnap.exists || docSnap.data().refCommissionPaid) return false;
+              t.update(jpRef, { refCommissionPaid: true });
+              return true;
+            }).then(claimed => {
+              if(claimed) creditWorkReferralCommission(uid, Number(item.reward), item.title || 'Daily Job');
+            }).catch(() => {});
+          }
         }
       });
 
@@ -5893,11 +6305,12 @@ async function completeVisitJob(idStr, reward, title) {
     return;
   }
   const nowMs = Date.now();
-  state.selfAction = true; 
+  state.selfAction = true;
   state.visitCompleted.add(idStr);
   state.visitCompletedTimes[idStr] = nowMs;
   visitingInFlight.delete(idStr);
   state.balance.main += reward;
+  state.user.totalVisitsCompleted = (state.user.totalVisitsCompleted || 0) + 1;
   updateBalanceUI();
   renderVisitingJobs();
   showToast(`ভিজিটিং সম্পন্ন! +৳${reward} যোগ হয়েছে এবং হিস্ট্রিতে জমা হয়েছে!`, 'success');
@@ -5913,6 +6326,7 @@ async function completeVisitJob(idStr, reward, title) {
   try {
     await db.collection('users').doc(user.uid).update({
       balance: firebase.firestore.FieldValue.increment(reward),
+      totalVisitsCompleted: firebase.firestore.FieldValue.increment(1)
     });
     await db.collection('users').doc(user.uid).collection('transactions').add({
       title, amount: reward, positive: true,
@@ -5923,6 +6337,14 @@ async function completeVisitJob(idStr, reward, title) {
       completedAtMs: nowMs,
       completedAt: firebase.firestore.FieldValue.serverTimestamp(),
     });
+
+    // প্রতি ভিজিটিং জব থেকে ১০% কমিশন আপলাইনে যাবে
+    creditWorkReferralCommission(user.uid, reward, title);
+
+    // যদি ইউজার অ্যাক্টিভ থাকে এবং কমপক্ষে ১০টি ভিজিটিং জব পূরণ হয়, তবে অটো রেফার বোনাস যোগ হবে
+    if(state.user.status === 'active' && !state.user.referBonusPaid && state.user.referredBy && state.user.totalVisitsCompleted >= 10) {
+      rewardTwoLevelReferral(user.uid);
+    }
   } catch(e) {}
 }
 
@@ -6607,29 +7029,22 @@ function buildMiningSceneHtml(pkg) {
 
         <!-- REALISTIC ANIMATED OIL PUMPJACK (NODDING DONKEY MACHINE) -->
         <svg class="pumpjack-rig" viewBox="0 0 120 100">
-          <!-- Concrete Base -->
           <rect x="6" y="88" width="98" height="8" rx="2" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
-          <!-- Main A-Frame Derrick -->
           <polygon points="40,88 54,42 68,88" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linejoin="round"/>
           <line x1="46" y1="68" x2="62" y2="68" stroke="#1e3a8a" stroke-width="2.5"/>
-          <!-- Motor Box & Rotating Counterweight Wheel -->
           <rect x="8" y="72" width="24" height="16" rx="2" fill="#334155"/>
           <g class="pump-crank-wheel">
             <circle cx="20" cy="72" r="11" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
             <path d="M20,72 L29,67 A10,10 0 0,1 29,77 Z" fill="#ef4444"/>
             <circle cx="20" cy="72" r="3" fill="#e2e8f0"/>
           </g>
-          <!-- Connecting Rod -->
           <line x1="20" y1="62" x2="22" y2="44" stroke="#94a3b8" stroke-width="2.5" class="pump-rod-piston"/>
-          <!-- Oscillating Walking Beam + Horsehead -->
           <g class="pump-beam-group">
             <line x1="16" y1="44" x2="86" y2="44" stroke="#1d4ed8" stroke-width="5.5" stroke-linecap="round"/>
             <path d="M84,33 Q97,44 84,56 L79,54 Q88,44 79,35 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
             <circle cx="54" cy="44" r="4" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.5"/>
           </g>
-          <!-- Sucker Rod going straight into wellhead -->
           <line x1="87" y1="48" x2="87" y2="90" stroke="#020617" stroke-width="2.5" class="pump-rod-piston"/>
-          <!-- Wellhead Valve & Pressure Gauge -->
           <rect x="80" y="78" width="14" height="10" rx="2" fill="#dc2626"/>
           <circle cx="98" cy="74" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
           <line x1="98" y1="74" x2="101" y2="71" stroke="#dc2626" stroke-width="1.5"/>
@@ -6706,7 +7121,6 @@ function renderMembership() {
     const pendingRunning = state.myPackages.find(mp => mp.planName === p.name && mp.status === 'pending');
     const totalReturn = (p.dailyIncome * p.days).toFixed(currentPlanType === 'usd' ? 2 : 0);
 
-    // প্যাকেজ কেনা থাকলে সরাসরি সেই প্যাকেজের উপরেই বাস্তবসম্মত তেলের পাম্প চালু হয়ে যাবে
     const livePumpHtml = activeRunning ? buildMiningSceneHtml(activeRunning) : '';
 
     let actionBtn = `<button class="btn btn-primary" onclick="openInvestModal(${idx})"><i class="fas fa-shopping-cart"></i> প্যাকেজটি কিনুন (${symbol}${p.price})</button>`;
