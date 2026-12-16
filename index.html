@@ -47,6 +47,38 @@ body {
   overflow-x: hidden;
 }
 
+/* ===== AD SLOT CONTAINERS (CLEAN & NO OVERLAP) ===== */
+.ad-slot-card {
+  margin: 0 16px 16px;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 8px 8px 10px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.ad-slot-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 5px;
+  opacity: 0.75;
+}
+.ad-slot-inner {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
 /* ===== PREMIUM BRAND LOGO DESIGN (PRIME TASK) ===== */
 .brand-pro-logo {
   font-family: 'Rajdhani', sans-serif;
@@ -1226,15 +1258,15 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
       <p class="act-subtitle">প্রতিদিন ইনকাম করার জন্য <strong id="act-charge-amount" style="color:var(--primary)">...</strong> দিয়ে অ্যাকাউন্ট একটিভ করুন।</p>
     </div>
 
-    <!-- ১ বার রিকোয়েস্ট পাঠালে লক অবস্থা দেখাবে -->
+    <!-- ১ বার রিকোয়েস্ট পাঠালে লক অবস্থা দেখাবে -->
     <div id="actPendingLockBox" style="display:none;background:linear-gradient(135deg,#eff6ff,#dbeafe);border:2px solid #93c5fd;border-radius:16px;padding:22px 16px;text-align:center;margin-bottom:14px">
       <div style="width:62px;height:62px;background:#2563eb;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 12px;box-shadow:0 6px 18px rgba(37,99,235,0.3)">
         <i class="fas fa-hourglass-half"></i>
       </div>
-      <h3 style="font-size:16px;font-weight:800;color:#1e3a8a;margin-bottom:6px">রিকোয়েস্ট লক করা হয়েছে!</h3>
+      <h3 style="font-size:16px;font-weight:800;color:#1e3a8a;margin-bottom:6px">রিকোয়েস্ট লক করা হয়েছে!</h3>
       <p style="font-size:13px;color:#1e40af;font-weight:600;line-height:1.6">
         আপনার অ্যাকাউন্ট একটিভ রিকোয়েস্ট ইতিমধ্যে পাঠানো হয়েছে।<br>
-        <strong>২ থেকে ৩ ঘণ্টার মধ্যে</strong> আপনার অ্যাকাউন্টটি একটিভ করে দেওয়া হবে।
+        <strong>২ থেকে ৩ ঘণ্টার মধ্যে</strong> আপনার অ্যাকাউন্টটি একটিভ করে দেওয়া হবে।
       </p>
       <button class="btn btn-primary" style="margin-top:14px" onclick="document.getElementById('activationPage').style.display='none'; showPage('home', true);">
         <i class="fas fa-home"></i> মূল পেজে ফিরে যান
@@ -1263,7 +1295,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
           <div style="width:32px;height:32px;background:var(--primary);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px"><i class="fas fa-university"></i></div>
           <div>
-            <div style="font-size:13px;font-weight:700">বিকাশ, নগদ বা বাইনান্স দিয়ে ডিপোজিট করুন</div>
+            <div style="font-size:13px;font-weight:700">বিকাশ, নগদ বা বাইনান্স দিয়ে ডিপোজিট করুন</div>
             <div style="font-size:11px;color:var(--text-muted)">নিচের যেকোনো একাউন্টে পেমেন্ট সম্পন্ন করুন</div>
           </div>
         </div>
@@ -1347,7 +1379,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
     </div>
     <h3 style="font-size: 20px; font-weight: 800; color: #b91c1c; margin-bottom: 8px;">সতর্কবার্তা! অ্যাকাউন্ট আনভেরিফাইড</h3>
     <div id="warningModalText" style="background: #fff5f5; border: 1.5px solid #fecaca; border-radius: 12px; padding: 14px; font-size: 13px; color: #991b1b; font-weight: 600; line-height: 1.6; margin-bottom: 18px;">
-      আপনার অ্যাকাউন্টটি এখনো একটিভ করা হয়নি! অ্যাকাউন্ট একটিভ না থাকলে কাজ বা উত্তোলনের রিকোয়েস্ট অ্যাডমিন প্যানেলে যাবে না।
+      আপনার অ্যাকাউন্টটি এখনো একটিভ করা হয়নি! অ্যাকাউন্ট একটিভ না থাকলে কাজ বা উত্তোলনের রিকোয়েস্ট অ্যাডমিন প্যানেলে যাবে না।
     </div>
     <button class="btn btn-primary" style="background: linear-gradient(135deg, #ef4444, #dc2626); margin-bottom: 10px; box-shadow: 0 4px 15px rgba(239,68,68,0.3);" onclick="closeModal('inactiveWarningModal'); openActivationPage();">
       <i class="fas fa-shield-alt"></i> এখনই অ্যাকাউন্ট একটিভ করুন
@@ -1607,6 +1639,23 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
     </button>
   </div>
 
+  <!-- ===== AD PLACEMENT 1: 320x50 MOBILE LEADERBOARD (ABOVE QUICK ACTIONS) ===== -->
+  <div class="ad-slot-card">
+    <div class="ad-slot-label">Sponsored</div>
+    <div class="ad-slot-inner" style="min-height:50px">
+      <script>
+        atOptions = {
+          'key' : 'dee25b617b2fd03e373a5ec7c915a9d3',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/dee25b617b2fd03e373a5ec7c915a9d3"></script>
+    </div>
+  </div>
+
   <div class="section-title">Quick Actions</div>
   <div class="menu-grid">
     <div class="menu-item" onclick="showPage('dailyJob')">
@@ -1658,6 +1707,23 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
       <span class="menu-label">Refer Team</span>
     </div>
   </div>
+
+  <!-- ===== AD PLACEMENT 2: 300x250 MEDIUM RECTANGLE (BELOW QUICK ACTIONS) ===== -->
+  <div class="ad-slot-card">
+    <div class="ad-slot-label">Advertisement</div>
+    <div class="ad-slot-inner" style="min-height:250px">
+      <script>
+        atOptions = {
+          'key' : 'ba47626fcffe05f630cafa1e7e2e6298',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/ba47626fcffe05f630cafa1e7e2e6298"></script>
+    </div>
+  </div>
 </div>
 
 <!-- ==================== RESELLING STORE PAGE ==================== -->
@@ -1666,7 +1732,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 
   <div class="notice-bar" style="background:var(--primary-soft)">
     <div class="notice-label"><i class="fas fa-tags"></i> Resell</div>
-    <div class="notice-text">প্রোডাক্ট দেখে অর্ডার করুন, সর্বনিম্ন ও সর্বোচ্চ মূল্যের মধ্যে বিক্রি করে কমিশন আয় করুন!</div>
+    <div class="notice-text">প্রোডাক্ট দেখে অর্ডার করুন, সর্বনিম্ন ও সর্বোচ্চ মূল্যের মধ্যে বিক্রি করে কমিশন আয় করুন!</div>
   </div>
 
   <div class="sub-tabs">
@@ -1678,7 +1744,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
     <!-- রিসেলিং প্রোডাক্ট সার্চ বার -->
     <div class="search-bar-wrap">
       <i class="fas fa-search sb-icon"></i>
-      <input type="text" class="search-bar-input" id="resellSearchInput" placeholder="কাপড় বা প্রোডাক্টের নাম লিখে খুঁজুন..." oninput="onResellSearchInput()">
+      <input type="text" class="search-bar-input" id="resellSearchInput" placeholder="কাপড় বা প্রোডাক্টের নাম লিখে খুঁজুন..." oninput="onResellSearchInput()">
       <button class="search-clear-btn" id="resellSearchClear" onclick="clearResellSearch()"><i class="fas fa-times"></i></button>
     </div>
 
@@ -1711,7 +1777,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
       <div style="background:var(--primary-soft);border:1.5px solid var(--primary-border);border-radius:14px;padding:12px;margin-bottom:14px;">
         <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">
           <span>রিসেলার আসল দাম (সর্বনিম্ন): <strong id="rsModalWholesale" style="color:var(--primary-dark)">৳ 500</strong></span>
-          <span>সর্বোচ্চ বিক্রয় দাম: <strong id="rsModalMaxPrice" style="color:var(--primary)">৳ 1000</strong></span>
+          <span>সর্বোচ্চ বিক্রয় দাম: <strong id="rsModalMaxPrice" style="color:var(--primary)">৳ 1000</strong></span>
         </div>
         <div style="display:flex;justify-content:space-between;font-size:12.5px;border-top:1px dashed var(--primary-border);padding-top:6px">
           <span>সর্বোচ্চ সম্ভাব্য লাভ: <strong id="rsModalMaxProfit" style="color:var(--success)">৳ 200</strong></span>
@@ -1720,11 +1786,11 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
       </div>
 
       <div class="form-group">
-        <label class="form-label">বিক্রয় মূল্য লিখুন (৳<span id="rsMinLbl">500</span> থেকে ৳<span id="rsMaxLbl">1000</span>)</label>
+        <label class="form-label">বিক্রয় মূল্য লিখুন (৳<span id="rsMinLbl">500</span> থেকে ৳<span id="rsMaxLbl">1000</span>)</label>
         <input type="number" class="form-control" id="rsCustomerPrice" oninput="updateResellProfitCalc()">
       </div>
       <div class="form-group">
-        <label class="form-label">সাইজ / ভ্যারিয়েন্ট</label>
+        <label class="form-label">সাইজ / ভ্যারিয়েন্ট</label>
         <select class="form-control" id="rsCustomerSize">
           <option value="M">M</option>
           <option value="L" selected>L</option>
@@ -1755,7 +1821,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
       <div style="background:var(--primary-soft);border:1.5px solid var(--primary-border);border-radius:14px;padding:14px;margin-bottom:14px;text-align:center">
         <div style="font-size:12px;font-weight:700;color:var(--primary-dark);text-transform:uppercase">ডেলিভারি চার্জ পেমেন্ট করুন</div>
         <div style="font-size:20px;font-weight:800;font-family:'Rajdhani',sans-serif;color:var(--primary);margin:4px 0" id="rsDeliveryPayAmtTxt">bKash / Nagad: ৳130 &nbsp;|&nbsp; Binance: $1.00</div>
-        <div style="font-size:11.5px;color:var(--text-muted)">নিচের যেকোনো একটি মাধ্যম সিলেক্ট করে ডেলিভারি চার্জ পাঠিয়ে অর্ডার কনফার্ম করুন</div>
+        <div style="font-size:11.5px;color:var(--text-muted)">নিচের যেকোনো একটি মাধ্যম সিলেক্ট করে ডেলিভারি চার্জ পাঠিয়ে অর্ডার কনফার্ম করুন</div>
       </div>
 
       <label class="form-label">পেমেন্ট মাধ্যম সিলেক্ট করুন</label>
@@ -1788,7 +1854,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 
       <div class="form-group">
         <label class="form-label">আপনার সেন্ডার নম্বর / Binance ID</label>
-        <input type="text" class="form-control" id="rsPaySender" placeholder="যে নম্বর বা আইডি থেকে পাঠিয়েছেন">
+        <input type="text" class="form-control" id="rsPaySender" placeholder="যে নম্বর বা আইডি থেকে পাঠিয়েছেন">
       </div>
       <div class="form-group">
         <label class="form-label">Transaction ID (TrxID / Order ID)</label>
@@ -1829,7 +1895,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
       </div>
 
       <div style="background:var(--primary-soft);border:1.5px solid var(--primary-border);padding:12px;border-radius:12px;margin-bottom:14px;font-size:12px;color:var(--primary-dark)">
-        <i class="fas fa-info-circle"></i> টাইটেল, ছবি (সর্বোচ্চ ১০টি), বিক্রয় মূল্য এবং সম্পূর্ণ কোড লিখে সাবমিট করলে এবং <strong>৳১০০ পাবলিশ ফি</strong> পেমেন্ট করলে আপনার কোডিংটি মার্কেটপ্লেসে পাবলিশ হবে।
+        <i class="fas fa-info-circle"></i> টাইটেল, ছবি (সর্বোচ্চ ১০টি), বিক্রয় মূল্য এবং সম্পূর্ণ কোড লিখে সাবমিট করলে এবং <strong>৳১০০ পাবলিশ ফি</strong> পেমেন্ট করলে আপনার কোডিংটি মার্কেটপ্লেসে পাবলিশ হবে।
       </div>
 
       <div class="form-group">
@@ -1847,13 +1913,13 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
       </div>
 
       <div class="form-group">
-        <label class="form-label">কত টাকায় বিক্রি করবেন (Amount ৳)</label>
+        <label class="form-label">কত টাকায় বিক্রি করবেন (Amount ৳)</label>
         <input type="number" class="form-control" id="cdSellAmount" placeholder="যেমন: 500">
       </div>
 
       <div class="form-group">
         <label class="form-label">বিস্তারিত বিবরণ (ঐচ্ছিক)</label>
-        <input type="text" class="form-control" id="cdSellDesc" placeholder="কোডিংয়ের ফিচারগুলো সংক্ষেপে লিখুন">
+        <input type="text" class="form-control" id="cdSellDesc" placeholder="কোডিংয়ের ফিচারগুলো সংক্ষেপে লিখুন">
       </div>
 
       <div class="form-group">
@@ -1879,7 +1945,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 <div class="modal-overlay" id="codingBuyModal">
   <div class="modal">
     <div class="modal-title">
-      <span><i class="fas fa-code" style="color:var(--primary)"></i> কোডিং বিবরণ ও ক্রয়</span>
+      <span><i class="fas fa-code" style="color:var(--primary)"></i> কোডিং বিবরণ ও ক্রয়</span>
       <button class="modal-close" onclick="closeModal('codingBuyModal')"><i class="fas fa-times"></i></button>
     </div>
 
@@ -1944,7 +2010,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 
       <div class="form-group">
         <label class="form-label">আপনার সেন্ডার নম্বর / Binance ID</label>
-        <input type="text" class="form-control" id="cdBuySender" placeholder="যে নম্বর বা আইডি থেকে পাঠিয়েছেন">
+        <input type="text" class="form-control" id="cdBuySender" placeholder="যে নম্বর বা আইডি থেকে পাঠিয়েছেন">
       </div>
       <div class="form-group">
         <label class="form-label">Transaction ID (TrxID / Order ID)</label>
@@ -1996,14 +2062,14 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 
     <div style="background:var(--primary-soft);border:1.5px solid var(--primary-border);border-radius:14px;padding:14px;margin-bottom:14px">
       <div style="font-size:13px;font-weight:700;color:var(--primary-dark);margin-bottom:4px">কোডিং পাবলিশ ফি: ৳১০০.০০</div>
-      <div style="font-size:11.5px;color:var(--text-muted)">আপনি সরাসরি Main Balance থেকে অথবা bKash/Nagad/Binance দিয়ে ৳১০০ পেমেন্ট করে কোডিং পাবলিশ করতে পারেন।</div>
+      <div style="font-size:11.5px;color:var(--text-muted)">আপনি সরাসরি Main Balance থেকে অথবা bKash/Nagad/Binance দিয়ে ৳১০০ পেমেন্ট করে কোডিং পাবলিশ করতে পারেন।</div>
     </div>
 
     <button class="btn btn-success" style="margin-bottom:14px" onclick="payCodingPublishWithBalance()">
-      <i class="fas fa-wallet"></i> Main Balance থেকে ৳১০০ দিয়ে সাথে সাথে পাবলিশ করুন
+      <i class="fas fa-wallet"></i> Main Balance থেকে ৳১০০ দিয়ে সাথে সাথে পাবলিশ করুন
     </button>
 
-    <div style="text-align:center;font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:12px">— অথবা ম্যানুয়াল পেমেন্ট করুন —</div>
+    <div style="text-align:center;font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:12px">— অথবা ম্যানুয়াল পেমেন্ট করুন —</div>
 
     <div class="pay-method-grid">
       <div class="pay-logo-card" id="cdFeeCard-bkash" onclick="selectCodingFeeMethod('bkash')">
@@ -2053,7 +2119,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
       <span><i class="fas fa-file-code" style="color:var(--primary)"></i> <span id="viewerCodeTitle">Source Code File</span></span>
       <button class="modal-close" onclick="closeModal('codeFileViewerModal')"><i class="fas fa-times"></i></button>
     </div>
-    <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px">সম্পূর্ণ কোডিং ফাইলটি নিচে দেওয়া হলো। কপি অথবা ডাউনলোড করুন:</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px">সম্পূর্ণ কোডিং ফাইলটি নিচে দেওয়া হলো। কপি অথবা ডাউনলোড করুন:</div>
     <div class="code-viewer-box" id="viewerCodeContent"></div>
     <div style="display:flex;gap:8px">
       <button class="btn btn-outline" style="flex:1" onclick="copyPurchasedCode()"><i class="fas fa-copy"></i> কপি কোড</button>
@@ -2247,7 +2313,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
         <div class="ai-badge-avatar"><i class="fas fa-brain"></i></div>
         <div>
           <div style="font-size:14px;font-weight:700">PRIME TASK AI Bot</div>
-          <div style="font-size:11px;color:#93c5fd"><i class="fas fa-circle" style="font-size:8px;color:#4ade80"></i> সর্বদা সক্রিয়</div>
+          <div style="font-size:11px;color:#93c5fd"><i class="fas fa-circle" style="font-size:8px;color:#4ade80"></i> সর্বদা সক্রিয়</div>
         </div>
       </div>
       <button onclick="openAdminSupportModal()" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);color:#fff;padding:6px 10px;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer">
@@ -2261,9 +2327,9 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
     </div>
     <div class="chat-quick-suggestions">
       <span class="suggestion-chip" onclick="openAdminSupportModal()"><i class="fas fa-headset"></i> এডমিন সাপোর্ট নম্বর</span>
-      <span class="suggestion-chip" onclick="quickSend('টাকা কিভাবে উইথড্র করব?')"><i class="fas fa-wallet"></i> উইথড্র নিয়ম</span>
-      <span class="suggestion-chip" onclick="quickSend('অ্যাকাউন্ট একটিভ কিভাবে করতে হয়?')"><i class="fas fa-shield-alt"></i> অ্যাকাউন্ট একটিভ</span>
-      <span class="suggestion-chip" onclick="quickSend('কাজের নিয়ম কি?')"><i class="fas fa-briefcase"></i> কাজের নিয়ম</span>
+      <span class="suggestion-chip" onclick="quickSend('টাকা কিভাবে উইথড্র করব?')"><i class="fas fa-wallet"></i> উইথড্র নিয়ম</span>
+      <span class="suggestion-chip" onclick="quickSend('অ্যাকাউন্ট একটিভ কিভাবে করতে হয়?')"><i class="fas fa-shield-alt"></i> অ্যাকাউন্ট একটিভ</span>
+      <span class="suggestion-chip" onclick="quickSend('কাজের নিয়ম কি?')"><i class="fas fa-briefcase"></i> কাজের নিয়ম</span>
       <span class="suggestion-chip" onclick="quickSend('রেফারেল বোনাস কত?')"><i class="fas fa-gift"></i> রেফার বোনাস</span>
     </div>
     <div class="chat-input-row">
@@ -2405,7 +2471,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
   <div id="fbLockBox" class="locked-service-box" style="display:none">
     <i class="fas fa-lock"></i>
     <h3>সার্ভিসটি বর্তমানে লক করা আছে!</h3>
-    <p>ফেসবুক আইডি বিক্রি করে আয় করতে হলে আপনার অ্যাকাউন্টটি <strong>Active</strong> করতে হবে।</p>
+    <p>ফেসবুক আইডি বিক্রি করে আয় করতে হলে আপনার অ্যাকাউন্টটি <strong>Active</strong> করতে হবে।</p>
     <button class="btn btn-primary" style="max-width:260px;margin:0 auto" onclick="openActivationPage()">
       <i class="fas fa-shield-alt"></i> একাউন্ট একটিভ করুন
     </button>
@@ -2467,7 +2533,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
   <div id="gmFormTab">
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-        <div class="card-title" style="margin-bottom:0"><i class="fas fa-envelope-open-text icon"></i> রিকোয়ারমেন্ট অনুযায়ী জিমেইল খুলুন</div>
+        <div class="card-title" style="margin-bottom:0"><i class="fas fa-envelope-open-text icon"></i> রিকোয়ারমেন্ট অনুযায়ী জিমেইল খুলুন</div>
         <div class="reward-badge" id="gmRewardBadge" style="background:#dcfce7;color:#16a34a;padding:4px 10px;border-radius:12px;font-weight:700">৳ 5.00</div>
       </div>
 
@@ -2560,7 +2626,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
       </div>
       <div>
         <div style="font-size:16px;font-weight:700">2-Level Referral Commission</div>
-        <div style="font-size:11.5px;opacity:0.9">বন্ধুদের ইনভাইট করে বোনাস ও লাইফটাইম কমিশন আয় করুন!</div>
+        <div style="font-size:11.5px;opacity:0.9">বন্ধুদের ইনভাইট করে বোনাস ও লাইফটাইম কমিশন আয় করুন!</div>
       </div>
     </div>
     <div class="refer-tier-pills">
@@ -2595,10 +2661,10 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
     </div>
 
     <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;font-size:11.5px;color:var(--text-muted);line-height:1.65">
-      <div style="font-weight:700;color:var(--primary-dark);margin-bottom:4px"><i class="fas fa-book-open"></i> রেফারেল নিয়মাবলী (Rules):</div>
-      <div><i class="fas fa-check-circle" style="color:var(--primary)"></i> আপনার রেফার লিংক বা কোড দিয়ে কেউ জয়েন করে <strong>অ্যাকাউন্ট একটিভ</strong> করলে আপনি অটোমেটিক <strong id="ruleRefBonusAmt" style="color:var(--success)">৳...</strong> বোনাস পাবেন এবং সে পরবর্তীতে যা কাজ করবে তার <strong>Level 1 (<span id="ruleL1Txt">10%</span>)</strong> কমিশন পাবেন।</div>
-      <div><i class="fas fa-check-circle" style="color:var(--primary)"></i> আপনার লেভেল-১ মেম্বার যখন অন্য কাউকে রেফার করে, তখন আপনি পাবেন <strong>Level 2 (<span id="ruleL2Txt">5%</span>)</strong> কমিশন (ডিরেক্ট টাকা নয়, শুধু কমিশন)!</div>
-      <div><i class="fas fa-check-circle" style="color:var(--primary)"></i> অ্যাডমিন প্যানেল থেকে নির্ধারিত বোনাস ও কমিশনের হার: <span id="dynRefBonusTxt" style="font-weight:700;color:var(--success)">সক্রিয়</span>।</div>
+      <div style="font-weight:700;color:var(--primary-dark);margin-bottom:4px"><i class="fas fa-book-open"></i> রেফারেল নিয়মাবলী (Rules):</div>
+      <div><i class="fas fa-check-circle" style="color:var(--primary)"></i> আপনার রেফার লিংক বা কোড দিয়ে কেউ জয়েন করে <strong>অ্যাকাউন্ট একটিভ</strong> করলে আপনি অটোমেটিক <strong id="ruleRefBonusAmt" style="color:var(--success)">৳...</strong> বোনাস পাবেন এবং সে পরবর্তীতে যা কাজ করবে তার <strong>Level 1 (<span id="ruleL1Txt">10%</span>)</strong> কমিশন পাবেন।</div>
+      <div><i class="fas fa-check-circle" style="color:var(--primary)"></i> আপনার লেভেল-১ মেম্বার যখন অন্য কাউকে রেফার করে, তখন আপনি পাবেন <strong>Level 2 (<span id="ruleL2Txt">5%</span>)</strong> কমিশন (ডিরেক্ট টাকা নয়, শুধু কমিশন)!</div>
+      <div><i class="fas fa-check-circle" style="color:var(--primary)"></i> অ্যাডমিন প্যানেল থেকে নির্ধারিত বোনাস ও কমিশনের হার: <span id="dynRefBonusTxt" style="font-weight:700;color:var(--success)">সক্রিয়</span>।</div>
     </div>
   </div>
 
@@ -2737,7 +2803,7 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 
   <div id="planNoticeBar" class="notice-bar" style="margin:0 16px 14px;background:var(--primary-soft);border-color:var(--primary-border);color:var(--primary-dark)">
     <div class="notice-label"><i class="fas fa-oil-can"></i> 40 Days Mining</div>
-    <div class="notice-text">প্যাকেজ কিনলে মূল টাকা রিফান্ড হবে না, প্রতিদিন রাত ৮:০০ টায় অটোমেটিক দৈনিক ইনকাম একাউন্টে যোগ হবে (৪০ দিন পর্যন্ত)।</div>
+    <div class="notice-text">প্যাকেজ কিনলে মূল টাকা রিফান্ড হবে না, প্রতিদিন রাত ৮:০০ টায় অটোমেটিক দৈনিক ইনকাম একাউন্টে যোগ হবে (৪০ দিন পর্যন্ত)।</div>
   </div>
 
   <div id="membershipPlansGrid" style="display:flex;flex-direction:column;gap:4px;"></div>
@@ -2762,11 +2828,11 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
         <strong id="invPlanPrice" style="font-size:16px;font-family:'Rajdhani',sans-serif">৳ 500</strong>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <span style="font-size:13px;color:var(--text-muted);font-weight:600">দৈনিক ইনকাম (রাত ৮টায়):</span>
+        <span style="font-size:13px;color:var(--text-muted);font-weight:600">দৈনিক ইনকাম (রাত ৮টায়):</span>
         <strong id="invPlanReturn" style="font-size:16px;font-family:'Rajdhani',sans-serif;color:var(--success)">৳ 60 / দিন</strong>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:13px;color:var(--text-muted);font-weight:600">মেয়াদ ও মোট আয়:</span>
+        <span style="font-size:13px;color:var(--text-muted);font-weight:600">মেয়াদ ও মোট আয়:</span>
         <strong id="invPlanValidity" style="font-size:13.5px;color:var(--primary-dark)">40 দিন (মোট ৳2400)</strong>
       </div>
     </div>
@@ -2791,8 +2857,8 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 
     <div id="invManualInputs">
       <div class="form-group">
-        <label class="form-label" id="invSenderLabel">আপনার সেন্ডার নম্বর / ওয়ালেট এড্রেস</label>
-        <input type="text" class="form-control" id="invSenderInfo" placeholder="নম্বর বা ওয়ালেট দিন">
+        <label class="form-label" id="invSenderLabel">আপনার সেন্ডার নম্বর / ওয়ালেট এড্রেস</label>
+        <input type="text" class="form-control" id="invSenderInfo" placeholder="নম্বর বা ওয়ালেট দিন">
       </div>
       <div class="form-group">
         <label class="form-label">ট্রানজেকশন আইডি / Hash (TrxID)</label>
@@ -2908,7 +2974,6 @@ function speakBangla(text) {
     const maleRegex = /\bmale\b|\bman\b|bashkar|pradeep|hemant|ravi|david|mark|george|daniel|james|alex|bhashkar/i;
     const femaleRegex = /nabanita|tanisha|kalpana|heera|nabila|priti|priya|aditi|sangeeta|female|woman|girl|lekha|neerja/i;
 
-    // শুধুমাত্র বাংলা মেয়ে কণ্ঠ অগ্রাধিকার (পুরুষ কণ্ঠ সম্পূর্ণ বাদ)
     const bnFemale = voices.find(v => v.lang.toLowerCase().includes('bn') && femaleRegex.test(v.name) && !maleRegex.test(v.name))
                   || voices.find(v => v.lang.toLowerCase().includes('bn') && /google/i.test(v.name) && !maleRegex.test(v.name))
                   || voices.find(v => v.lang.toLowerCase().includes('bn') && !maleRegex.test(v.name))
@@ -2935,9 +3000,9 @@ function toggleVoiceAssistant() {
   }
   if(!voiceEnabled && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
-    showToast('ভয়েস অ্যাসিস্ট্যান্ট মিউট করা হয়েছে');
+    showToast('ভয়েস অ্যাসিস্ট্যান্ট মিউট করা হয়েছে');
   } else {
-    showToast('ভয়েস অ্যাসিস্ট্যান্ট চালু করা হয়েছে', 'success');
+    showToast('ভয়েস অ্যাসিস্ট্যান্ট চালু করা হয়েছে', 'success');
     speakBangla('প্রাইম টাস্ক ভয়েস অ্যাসিস্ট্যান্ট চালু হয়েছে।');
   }
 }
@@ -3088,7 +3153,7 @@ const defaultResellProducts = [
   {
     id: 'demo_rs1',
     name: 'Luxury Royal Blue Watch',
-    description: 'প্রিমিয়াম ওয়াটারপ্রুফ স্টেইনলেস স্টিল ক্রনোগ্রাফ হাতঘড়ি। স্টাইলিশ ডিজাইন ও ১ বছরের ওয়ারেন্টি সহ।',
+    description: 'প্রিমিয়াম ওয়াটারপ্রুফ স্টেইনলেস স্টিল ক্রনোগ্রাফ হাতঘড়ি। স্টাইলিশ ডিজাইন ও ১ বছরের ওয়ারেন্টি সহ।',
     wholesalePrice: 500, minPrice: 500, maxPrice: 1000, maxProfit: 200,
     images: [
       makeSvgImg('Royal Blue Watch', 'Front View - Stainless Steel', '#1e3a8a', '#2563eb'),
@@ -3110,7 +3175,7 @@ const defaultResellProducts = [
   {
     id: 'demo_rs3',
     name: 'Designer Three-Piece Dress',
-    description: 'নতুন কালেকশন থ্রি-পিস ড্রেস, হাই কোয়ালিটি জর্জেট ওড়না এবং কটন সালোয়ার সহ।',
+    description: 'নতুন কালেকশন থ্রি-পিস ড্রেস, হাই কোয়ালিটি জর্জেট ওড়না এবং কটন সালোয়ার সহ।',
     wholesalePrice: 700, minPrice: 700, maxPrice: 1300, maxProfit: 250,
     images: [
       makeSvgImg('Three-Piece Dress', 'Designer Collection', '#2563eb', '#60a5fa'),
@@ -3134,7 +3199,7 @@ const defaultCodingProducts = [
   {
     id: 'demo_cd1',
     title: 'PRIME TASK Complete HTML App Script',
-    description: 'সম্পূর্ণ রেসপন্সিভ মোবাইল-ফার্স্ট আর্নিং ওয়েব অ্যাপ সোর্স কোড (Firebase + Admin Ready)।',
+    description: 'সম্পূর্ণ রেসপন্সিভ মোবাইল-ফার্স্ট আর্নিং ওয়েব অ্যাপ সোর্স কোড (Firebase + Admin Ready)।',
     price: 500,
     images: [
       makeSvgImg('Earning Web App', 'HTML5 + CSS3 + Firebase', '#1e3a8a', '#2563eb'),
@@ -3143,7 +3208,7 @@ const defaultCodingProducts = [
       makeSvgImg('Admin Ready', 'Full Firestore Sync', '#0284c7', '#2563eb'),
       makeSvgImg('Clean Source Code', 'Single File Deployment', '#1e40af', '#60a5fa')
     ],
-    codeText: `<!DOCTYPE html>\n<html>\n<head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:sans-serif;background:#eff6ff;color:#1e3a8a;text-align:center;padding:30px}.card{background:#fff;padding:24px;border-radius:18px;box-shadow:0 8px 24px rgba(37,99,235,0.15);margin-bottom:16px}button{background:#2563eb;color:#fff;border:none;padding:12px 24px;border-radius:12px;font-weight:bold;cursor:pointer}</style></head>\n<body>\n  <div class="card">\n    <h2>PRIME TASK Demo App</h2>\n    <p>Balance: ৳ 500.00</p>\n    <button onclick="alert('Demo Action Working!')">Start Earning</button>\n  </div>\n  <div class="card"><h3>Features Included</h3><p>Daily Jobs, Oil Mining, Reselling & Wallet</p></div>\n</body>\n</html>`
+    codeText: `<!DOCTYPE html>\n<html>\n<head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:sans-serif;background:#eff6ff;color:#1e3a8a;text-align:center;padding:30px}.card{background:#fff;padding:24px;border-radius:18px;box-shadow:0 8px 24px rgba(37,99,235,0.15);margin-bottom:16px}button{background:#2563eb;color:#fff;border:none;padding:12px 24px;border-radius:12px;font-weight:bold;cursor:pointer}</style></head>\n<body>\n  <div class="card">\n    <h2>PRIME TASK Demo App</h2>\n    <p>Balance: ৳ 500.00</p>\n    <button ="alert('Demo Action Working!')">Start Earning</button>\n  </div>\n  <div class="card"><h3>Features Included</h3><p>Daily Jobs, Oil Mining, Reselling & Wallet</p></div>\n</body>\n</html>`
   },
   {
     id: 'demo_cd2',
